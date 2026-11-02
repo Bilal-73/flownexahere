@@ -1,0 +1,113 @@
+# FlowNexa website: handoff notes
+
+Source for **https://flownexahere.live**, the site of FlowNexa (AI engineering agency, Bilal Imran + Ijtaba Satti).
+Claude reads this file automatically at the start of every session in this folder. Keep it up to date.
+
+Last updated: 2026-11-02, `main` at `be97322`.
+
+## 1. Set up on a new laptop
+
+1. Install **Git**, **Node.js 22.12+** and **Claude Desktop**. Optional: **GitHub CLI** (`winget install --id GitHub.cli`, then `gh auth login`) so Claude can open PRs itself.
+2. Clone and install:
+   ```bash
+   git clone https://github.com/Bilal-73/flownexahere.git
+   cd flownexahere
+   npm ci
+   ```
+3. Set your git identity once: `git config --global user.name "Bilal Imran"` and `git config --global user.email ...`.
+4. In Claude Desktop → Code tab, open the `flownexahere` folder. `.claude/launch.json` defines a preview server called **dev** (`npm run dev`, port 4321), so Claude can open the site in its browser pane.
+5. To get every branch locally: `git fetch --all` then `git switch <branch>` (or ask Claude to "get all remote branches in local").
+
+If `astro` is "not recognized", dependencies aren't installed: run `npm ci`.
+
+## 2. How the owner likes to work
+
+- **Branch first, review, then go live.** Do changes on a new branch, let the owner check them at http://localhost:4321, and only then merge into `main` and push. Pushing `main` deploys the live site (Netlify builds `main` automatically).
+- **Ask before pushing** anything the owner hasn't approved. "Commit and push to the PR" means push the feature branch only; "merge and push" means merge into `main` and push.
+- **Honesty rules for content:** projects are `type: demo` unless the owner confirms paid client work. Never invent metrics; results are written as "designed to…" unless real numbers exist (ResearchRAG's numbers are from a real eval run). No client names, personal phone numbers or emails.
+- **TODO convention:** any value starting with `TODO` (in `src/config/site.ts` or project files) is hidden in production and shown with a yellow TODO badge in `npm run dev`. That's why local shows things the live site doesn't. Every open item is listed in `REVIEW_NEEDED.md`.
+- Always run `npm run build` (type-check + build) before committing; it must show 0 errors and 0 warnings.
+- End commit messages with `Co-Authored-By: Claude <noreply@anthropic.com>` (or the attribution your Claude session gives you).
+
+## 3. Stack and key files
+
+Astro (static) + TypeScript + Tailwind v4, hosted on Netlify. Scripts: `npm run dev`, `npm run build`, `npm run preview`, `npm run new:project`.
+
+| What | Where |
+| --- | --- |
+| Contact, socials, pricing, FAQ, team, skills | `src/config/site.ts` |
+| Projects / case studies (one `.md` each) | `src/content/projects/` (guide: `docs/ADDING_A_PROJECT.md`) |
+| Project fields (schema) | `src/content.config.ts` |
+| Project helpers (`getListedProjects`, labels) | `src/lib/projects.ts` |
+| `/work` page | `src/pages/work/index.astro` |
+| Case-study page | `src/pages/work/[slug].astro` |
+| Home "Shipped, not slideware" section | `src/components/sections/FeaturedWork.astro` |
+| "Our own products" section | `src/components/sections/ProductsSection.astro` |
+| Team photos | `src/assets/team/` (`bilal-imran.jpg`, `ijtaba-satti.jpeg`) |
+| SEO meta tags (title, description, OG, author, published date) | `src/components/Seo.astro` |
+| Video player (YouTube, Vimeo, Loom; click-to-load) | `src/components/VideoEmbed.astro` |
+| Redirects, headers, build | `netlify.toml` |
+| Open owner tasks | `REVIEW_NEEDED.md` |
+
+### Project frontmatter cheat sheet
+
+- `order`: lower shows first. `featured: true`: eligible for the home page (first six featured, listed projects).
+- `listed: false`: hidden from `/work`, home and products, but the file and its page (if any) stay. Use this instead of deleting.
+- `status: draft`: hidden in production entirely. `caseStudy: false`: card only, no page.
+- `type: product`: shows under "Our own products" instead of the work grid.
+- `links.video`: YouTube, Vimeo or Loom URL, shown as "Video walkthrough". `links.demo` / `links.repo` add buttons.
+- `date`: becomes `article:published_time` in the page's meta tags.
+- `cover` / `gallery`: images in `src/assets/projects/<slug>/`. Without a cover a branded placeholder is shown.
+
+### Team photos
+
+Cards are 4:5 and cropped from the top. Both photos are pre-cropped to 4:5 with the head centred and the same size. Replace by saving over the same filename (jpg/jpeg/png).
+
+## 4. What's live now
+
+`/work` (in order): **ResearchRAG** (full case study + Loom video), **MediTranscribe** (card), **NeuroSymbolic VQA** (card), **AI Resume Classification & Details Extraction**, **AI PR Reviewer & Auto-Fixer** (n8n + Azure DevOps + Teams, with workflow screenshots).
+
+Our own products: **PosNexa** (Electron, keyboard-friendly POS), **Nizam by FlowNexa** (was ProNexa; encrypted offline-first Android organiser, page `/work/nizam/`), **CricNexa** (links to `/cricnexa`, waitlist).
+
+Hidden with `listed: false`: AIPHA, Ticket Automation, AuditX, LeadScraper, Clinify, Fashion Stylist, and the draft placeholders (rag-chatbot-business, n8n-lead-capture, document-extractor, sales-insights-dashboard).
+
+Also on `main`: author + publication-date meta tags (default author "FlowNexa"); Ijtaba's new photo, centred to match Bilal's.
+
+## 5. Branches
+
+All branches are pushed to GitHub; nothing exists only on the old laptop.
+
+| Branch | Status |
+| --- | --- |
+| `main` | Live site. |
+| `feature/projects-refresh` | Merged into `main`. Safe to delete. |
+| `feature/ijtaba-photo`, `feature/team-photo-crop` | Merged into `main`. Safe to delete. |
+| `impeccable-claude-skill`, `claude/wizardly-fermi-37b3kk`, `Fixture/UI` | Old; everything is already in `main`. Safe to delete. |
+| `claude/flownexahere-astro-migration-26qgl1` | Its last commit (ProNexa/PosNexa copy) was copied into `main` by hand, so Git still shows 1 unmerged commit. Nothing is lost. Safe to delete. |
+| `feature/free-tools` | **Not merged. Real unfinished work:** a `/tools/` hub, a browser-only AI ROI Calculator at `/tools/roi-calculator/`, a "Free tools" home section, nav/footer links and share images (6 commits). It is 7 commits behind `main`; merge `main` into it before reviewing. |
+
+## 6. Open tasks (next steps)
+
+1. **Walkthrough videos on YouTube.** The owner is recording with OBS Studio and uploading as Unlisted (not "made for kids", embedding allowed). One per listed item: ResearchRAG (re-record), MediTranscribe, NeuroSymbolic VQA, Resume Classification, PR Reviewer, PosNexa, Nizam (+ CricNexa if ready). Put each `https://youtu.be/...` link in that project's `links.video`. Keep videos 2–4 minutes; use sample data only.
+2. **ResearchRAG video is on Loom** (`links.video` in `research-rag.md`). The owner's Loom trial may end and longer videos could stop playing. Replace with YouTube.
+3. **Screenshots** for PosNexa, Nizam and CricNexa (owner will supply) → `cover` / `gallery`. ResearchRAG also needs a cover screenshot of its frontend.
+4. **Turn cards into case studies** for MediTranscribe and NeuroSymbolic VQA when the owner shares details.
+5. **Confirm** the AI PR Reviewer (built on the owner's work Azure DevOps) is fine to show; no org or repo names are on the site.
+6. **Review `feature/free-tools`** and decide whether to ship it.
+7. Everything else (booking URL, social links, pricing, credentials, launch tasks) is in `REVIEW_NEEDED.md`.
+
+## 7. Source material that lives outside this repo (old laptop only)
+
+Copy these to the new laptop if you need them again:
+
+- `D:\ResearchRAG` (backend, README, eval results in `data/eval/`) and `D:\research-rag-frontend`
+- `D:\Presentations\research-rag-langchain.html`: ResearchRAG slide deck (the case study was written from it)
+- `D:\Bilal\PR Teams Notification.json`: n8n export of the PR review workflow (older version, without the auto-fix branch)
+- `D:\ProNexa`, `D:\POS_System`, `D:\CricketScorecardApp`: product source code, useful for screenshots and details
+
+## 8. Gotchas
+
+- Windows: git prints "LF will be replaced by CRLF" warnings. They're harmless.
+- `gh` may not be installed. Without it, open PRs at `https://github.com/Bilal-73/flownexahere/compare/main...<branch>?expand=1`.
+- The browser pane can't sign in to GitHub for you; the owner does that.
+- The dev server shows drafts and TODO badges; check the real output with `npm run build` and look in `dist/`.
