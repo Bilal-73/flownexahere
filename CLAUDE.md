@@ -48,7 +48,7 @@ Astro (static) + TypeScript + Tailwind v4, hosted on Netlify. Scripts: `npm run 
 | Room photos and opening still | `src/assets/scenes/` |
 | Opening video | `public/video/opening.mp4` (Blender scene: `design/visuals/evening_scene.py`, settings SUN=1.8 FILL=150 ARCH=330 EV=.5) |
 | Colours, type sizes, buttons | `src/styles/global.css` (brand source: `brand/`) |
-| Team photos | `src/assets/team/` (`bilal-imran.jpg`; only Bilal is shown for now, at the owner's request) |
+| Team photos | `src/assets/team/` (`bilal-imran.jpg`, `abdullah-khan.jpg`; names and roles in `site.ts`) |
 | SEO meta tags (title, description, OG, author, published date) | `src/components/Seo.astro` |
 | Video player (YouTube, Vimeo, Loom; click-to-load) | `src/components/VideoEmbed.astro` |
 | Redirects, headers, build | `netlify.toml` |
@@ -67,7 +67,7 @@ Astro (static) + TypeScript + Tailwind v4, hosted on Netlify. Scripts: `npm run 
 
 ### Team photos
 
-Cards are 4:5 and cropped from the top. Photos are pre-cropped to 4:5 with the head centred. Replace by saving over the same filename (jpg/jpeg/png).
+Photos sit side by side with a gap and the name below. Each file is pre-cropped to 780 x 975 with the head centred, the eyes at y = 433 and the head about 560 px tall, so all faces line up. Replace by saving over the same filename (jpg/jpeg/png).
 
 ## 3b. The redesign (December 2026)
 
