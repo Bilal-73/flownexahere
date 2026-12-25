@@ -9,13 +9,13 @@ import Icon from "./Icon.astro";
 import { site } from "@/config/site";
 
 const topics = [
-  { key: "call", label: "A free 15-min call" },
-  { key: "rag-chatbot", label: "Customer-answering chatbot" },
-  { key: "workflow-automation", label: "Workflow automation" },
-  { key: "data-insights", label: "Sales & data dashboard" },
-  { key: "custom-software", label: "Custom software / POS" },
-  { key: "founding", label: "Founding-client pricing" },
-  { key: "other", label: "Something else" },
+  { key: "call", label: "A free 15-minute call" },
+  { key: "ai-chatbots", label: "AI chatbot" },
+  { key: "automation", label: "Business automation" },
+  { key: "computer-vision", label: "Computer vision" },
+  { key: "dashboards", label: "Sales dashboard" },
+  { key: "custom-software", label: "Custom software" },
+  { key: "other", label: "I am not sure yet" },
 ];
 ---
 
@@ -35,7 +35,7 @@ const topics = [
       <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
     </p>
 
-    <div class="grid gap-5 sm:grid-cols-2">
+    <div class="grid gap-5">
       <div>
         <label for="cf-name" class="field-label">Your name</label>
         <input id="cf-name" name="name" type="text" required autocomplete="name" class="field" />
@@ -58,31 +58,30 @@ const topics = [
       <textarea
         id="cf-message"
         name="message"
-        rows="5"
+        rows="4"
         required
         class="field"
-        placeholder="What happens today, which tools you use, and what “done” looks like."
       ></textarea>
     </div>
 
-    <p class="text-xs leading-relaxed text-muted-foreground">
+    <p class="text-base leading-normal text-muted-foreground">
       We use your details only to reply to this enquiry. See our <a href="/privacy/" class="link">privacy note</a>.
     </p>
 
     <div class="flex flex-wrap items-center gap-4">
       <button type="submit" class="btn btn-primary" data-track="contact_form_submit">
-        <Icon name="send" class="h-4 w-4" /> Send message
+        Send my request
       </button>
-      <p class="text-sm text-muted-foreground" data-form-status role="status" aria-live="polite"></p>
+      <p class="text-base text-muted-foreground" data-form-status role="status" aria-live="polite"></p>
     </div>
   </form>
 
   <div id="contact-success" hidden tabindex="-1" class="py-2" role="status">
     <p class="flex items-center gap-2 text-lg font-semibold">
-      <Icon name="check" class="h-5 w-5 text-success" /> Thanks, we've got your message.
+      <Icon name="check" class="h-5 w-5 text-success" /> Thanks, we have your request.
     </p>
     <p class="mt-2 text-muted-foreground">
-      We'll reply {site.contact.replyTime}. For anything urgent, message us on WhatsApp.
+      We will email you {site.contact.replyTime}.
     </p>
   </div>
 </div>

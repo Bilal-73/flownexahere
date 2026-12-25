@@ -1,0 +1,415 @@
+---
+/** Four steps on a belt. Papers travel along and become a parcel; each step plays its own small scene. */
+import { site } from "@/config/site";
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+---
+
+<section class="steps" id="process" data-steps>
+  <div class="container-page section">
+    <h2 class="display">From first call to handover</h2>
+    <ol>
+      {
+        site.process.map((s, i) => (
+          <li class="on" data-step>
+            <div class="scene" aria-hidden="true">
+              {i === 0 && (
+                <div class="week">
+                  {days.map((d, n) => (
+                    <div>
+                      <span>{d}</span>
+                      <i />
+                      <i class={n === 2 ? "pick" : undefined}>{n === 2 && "15 min"}</i>
+                      <i />
+                    </div>
+                  ))}
+                </div>
+              )}
+              {i === 1 && (
+                <div class="paper">
+                  <b>Your quote</b>
+                  <s />
+                  <s style="width:85%" />
+                  <s style="width:60%" />
+                  <strong>One fixed price</strong>
+                  <svg viewBox="0 0 120 34" fill="none">
+                    <path pathLength="1" d="M4 24c10-22 18-22 14-4s8 6 14-4 8 14 16 4 10-12 14 0 12 2 18-4 14 8 34 0" />
+                  </svg>
+                </div>
+              )}
+              {i === 2 && (
+                <ul class="tasks">
+                  <li>Connect your tools</li>
+                  <li>Test with your examples</li>
+                  <li>Show you the progress</li>
+                  <i class="bar" />
+                </ul>
+              )}
+              {i === 3 && (
+                <div class="parcel">
+                  <span>Source code</span>
+                  <span>Workflow files</span>
+                  <span>Admin access</span>
+                  <b>Yours</b>
+                </div>
+              )}
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="belt" aria-hidden="true">
+      <div class="load">
+        <svg class="mess" viewBox="0 0 60 50"><path d="M6 34 44 24l8 14-38 9z" /><path d="m9 24 36 2 1 14-38-2z" /><path d="m12 18 34-9 6 14-33 9z" /></svg>
+        <svg class="neat" viewBox="0 0 60 50"><path d="M7 10h46v36H7z" /><path class="tape" d="M26 10h8v36h-8z" /><path class="tag" d="M37 30h12v9H37z" /></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-steps]").forEach((root) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
+    let now = 0;
+    let timer = 0;
+    const show = (n: number) => {
+      now = n;
+      root.style.setProperty("--at", String(n));
+      root.classList.toggle("packed", n > 1);
+      steps.forEach((s, i) => {
+        s.classList.toggle("on", i === n);
+        s.classList.toggle("later", i > n);
+      });
+    };
+    const go = () => {
+      clearInterval(timer);
+      timer = window.setInterval(() => show((now + 1) % steps.length), 3600);
+    };
+    root.classList.add("live");
+    show(0);
+    steps.forEach((s, i) =>
+      s.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        clearInterval(timer);
+        if (now !== i) show(i);
+      }),
+    );
+    root.querySelector("ol")?.addEventListener("pointerleave", go);
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) {
+        show(0);
+        go();
+      }
+    }, { threshold: 0.35 }).observe(root);
+  });
+</script>
+
+<style>
+  .steps {
+    --at: 3;
+    background: #061417;
+    color: #fff;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  ol > li {
+    padding: 1rem 1rem 1.6rem;
+    border-radius: 0.875rem;
+    background: #0e2830;
+    transition:
+      background-color 0.4s,
+      transform 0.4s;
+  }
+  .live ol > li.on {
+    background: #047857;
+    transform: translateY(-0.6rem);
+  }
+  .live .on > p {
+    color: #fff;
+  }
+  h3 {
+    margin-top: 1.35rem;
+    font-size: clamp(1.25rem, 1.6vw, 1.75rem);
+  }
+  p {
+    margin-top: 0.4rem;
+    color: #d3e2de;
+    line-height: 1.5;
+  }
+  .scene {
+    display: grid;
+    align-items: center;
+    height: 14rem;
+    padding: 1.1rem;
+    border-radius: 0.6rem;
+    background: #e9f0ed;
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    transition: opacity 0.4s;
+  }
+  .live .later .scene {
+    opacity: 0.35;
+  }
+  .week {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .week i {
+    display: grid;
+    place-items: center;
+    height: 2.4rem;
+    margin-top: 0.35rem;
+    border-radius: 4px;
+    background: #fff;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .week .pick {
+    background: #047857;
+    color: #fff;
+    font-size: 0.6875rem;
+  }
+  .paper {
+    display: grid;
+    justify-self: center;
+    gap: 0.55rem;
+    width: min(100%, 13rem);
+    padding: 1rem 1.1rem;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgb(5 15 20 / 0.14);
+  }
+  .paper s {
+    height: 0.4rem;
+    border-radius: 2px;
+    background: #d0dcd7;
+  }
+  .paper svg {
+    width: 7rem;
+    stroke: #047857;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .paper path {
+    stroke-dasharray: 1;
+  }
+  .tasks {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .tasks li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 5px;
+    background: #fff;
+  }
+  .tasks li::before {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 3px;
+    background: #047857;
+    color: #fff;
+    content: "✓";
+    font-size: 0.8rem;
+  }
+  .bar {
+    height: 0.5rem;
+    margin-top: 0.25rem;
+    border-radius: 3px;
+    background: #10b981;
+    transform-origin: left;
+  }
+  .parcel {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    justify-self: center;
+    width: min(100%, 14rem);
+    padding: 1.1rem;
+    border-radius: 4px;
+    background: #c8996b;
+  }
+  .parcel span {
+    padding: 0.4rem 0.65rem;
+    border-radius: 3px;
+    background: #fff;
+    font-weight: 500;
+  }
+  .parcel b {
+    justify-self: end;
+    padding: 0.35rem 0.8rem;
+    border-radius: 3px;
+    background: #047857;
+    color: #fff;
+  }
+
+  /* the belt under the cards */
+  .belt {
+    position: relative;
+    height: 1.1rem;
+    margin-top: 4.75rem;
+    border-block: 3px solid #5d6f72;
+    background: repeating-linear-gradient(90deg, #0b8f63 0 3.6rem, #0a7f58 3.6rem 3.75rem);
+  }
+  .load {
+    position: absolute;
+    bottom: 100%;
+    left: calc((var(--at) + 0.5) * 25%);
+    width: 4.5rem;
+    margin-left: -2.25rem;
+    transition: left 1.1s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  .load svg {
+    display: block;
+    width: 100%;
+  }
+  .load .mess {
+    display: none;
+    fill: #f4f2ea;
+    stroke: #97a5a2;
+    stroke-width: 1;
+  }
+  .neat {
+    fill: #c8996b;
+  }
+  .tape {
+    fill: #e4c49b;
+  }
+  .tag {
+    fill: #fff;
+  }
+  .live:not(.packed) .load .mess {
+    display: block;
+  }
+  .live:not(.packed) .load .neat {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .live .belt {
+      animation: roll 1.1s linear infinite;
+    }
+    .live .on .pick {
+      animation: pop 0.45s 0.9s both;
+    }
+    .live .on .paper :is(b, s, strong) {
+      animation: write 0.4s both;
+    }
+    .live .on .paper s:nth-of-type(1) {
+      animation-delay: 0.3s;
+    }
+    .live .on .paper s:nth-of-type(2) {
+      animation-delay: 0.6s;
+    }
+    .live .on .paper s:nth-of-type(3) {
+      animation-delay: 0.9s;
+    }
+    .live .on .paper strong {
+      animation-delay: 1.3s;
+    }
+    .live .on .paper path {
+      animation: sign 1s 1.8s both;
+    }
+    .live .on .tasks li::before {
+      animation: pop 0.35s both;
+    }
+    .live .on .tasks li:nth-child(1)::before {
+      animation-delay: 0.6s;
+    }
+    .live .on .tasks li:nth-child(2)::before {
+      animation-delay: 1.4s;
+    }
+    .live .on .tasks li:nth-child(3)::before {
+      animation-delay: 2.2s;
+    }
+    .live .on .bar {
+      animation: fill 2.4s 0.3s linear both;
+    }
+    .live .on .parcel :is(span, b) {
+      animation: drop 0.4s both;
+    }
+    .live .on .parcel span:nth-child(1) {
+      animation-delay: 0.4s;
+    }
+    .live .on .parcel span:nth-child(2) {
+      animation-delay: 0.8s;
+    }
+    .live .on .parcel span:nth-child(3) {
+      animation-delay: 1.2s;
+    }
+    .live .on .parcel b {
+      animation: pop 0.4s 1.9s both;
+    }
+  }
+  @keyframes roll {
+    to {
+      background-position-x: 3.75rem;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0);
+    }
+    70% {
+      transform: scale(1.18);
+    }
+  }
+  @keyframes write {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  @keyframes sign {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-1.5rem);
+    }
+  }
+  @media (max-width: 1100px) {
+    ol {
+      grid-template-columns: 1fr 1fr;
+    }
+    .belt {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    ol {
+      grid-template-columns: 1fr;
+      margin-top: 2rem;
+    }
+    .live .later .scene {
+      opacity: 1;
+    }
+  }
+</style>

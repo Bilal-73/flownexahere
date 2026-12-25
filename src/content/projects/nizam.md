@@ -1,11 +1,14 @@
 ---
-title: "Nizam by FlowNexa: Private Personal Organiser for Android"
+title: "Nizam by Flow Nexa: Private Personal Organiser for Android"
 summary: "A private, encrypted, offline-first personal organiser for Android: money, bike, notes, journal, habits, prayer and study in one app, with no account, no server and no ads."
 tag: "Android app"
 services: [custom-software]
 tech: [Flutter, Dart, SQLite3 Multiple Ciphers, Android Keystore, AES-256-GCM, Argon2id]
 type: product
-status: in-development
+# Off the site for now (owner, December 2026). To bring it back: status: in-development, remove `listed`,
+# and delete its redirect in netlify.toml.
+status: draft
+listed: false
 order: 110
 # TODO(owner): add Nizam screenshots as cover + gallery in src/assets/projects/nizam/
 facts:
@@ -20,7 +23,7 @@ Personal life admin is spread across a dozen apps: an expense tracker, a notes a
 
 ## What we built
 
-Nizam is one Android app for daily life that keeps everything on your phone, encrypted. There is no account, no server and no ads, and every feature works offline. It is a FlowNexa product, past its first version and still in active development.
+Nizam is one Android app for daily life that keeps everything on your phone, encrypted. There is no account, no server and no ads, and every feature works offline. It is a Flow Nexa product, past its first version and still in active development.
 
 ### Private by design
 

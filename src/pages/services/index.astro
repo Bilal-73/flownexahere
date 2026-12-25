@@ -1,0 +1,17 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ServiceRoom from "@/components/sections/ServiceRoom.astro";
+import Uses from "@/components/sections/Uses.astro";
+import Closing from "@/components/sections/Closing.astro";
+import { breadcrumbLd, professionalServiceLd } from "@/lib/schema";
+---
+
+<BaseLayout
+  title="Services: chatbots, automation and computer vision | Flow Nexa"
+  description="AI chatbots, business automation, computer vision, sales dashboards and custom software. Fixed quote before we start, and you own the code."
+  jsonLd={[professionalServiceLd(), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }])]}
+>
+  <ServiceRoom headingLevel="h1" />
+  <Uses />
+  <Closing />
+</BaseLayout>

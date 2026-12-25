@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Prices from "@/components/sections/Prices.astro";
+import Steps from "@/components/sections/Steps.astro";
+import Questions from "@/components/sections/Questions.astro";
+import Closing from "@/components/sections/Closing.astro";
+import { breadcrumbLd } from "@/lib/schema";
+---
+
+<BaseLayout
+  title="Pricing: one fixed quote before work starts | Flow Nexa"
+  description="What is included in AI chatbots, automation, dashboards and custom software. You get a fixed quote in writing before any work starts."
+  jsonLd={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing/" }])]}
+>
+  <Prices />
+  <Steps />
+  <Questions />
+  <Closing />
+</BaseLayout>

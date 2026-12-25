@@ -18,17 +18,17 @@ const productLd = {
 ---
 
 <BaseLayout
-  title={`${c.name}: cricket scoring & match analytics (coming soon) | a FlowNexa product`}
+  title={`${c.name}: cricket scoring & match analytics (coming soon) | a Flow Nexa product`}
   description={`${c.headline} Join the waitlist for early access.`}
   image="/og/cricnexa.png"
-  imageAlt={`${c.name}: cricket scoring and match analytics, coming soon. A FlowNexa product.`}
+  imageAlt={`${c.name}: cricket scoring and match analytics, coming soon. A Flow Nexa product.`}
   jsonLd={[productLd, breadcrumbLd([{ name: "Home", path: "/" }, { name: c.name, path: "/cricnexa/" }])]}
 >
   <section class="pt-12 pb-16 md:pt-16 md:pb-24">
     <div class="container-page grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr]">
       <div class="lg:pt-6">
         <p class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-          <Logo class="h-6 w-6" /> A FlowNexa product
+          <Logo class="h-6 w-6" /> A Flow Nexa product
           <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">{c.status}</span>
         </p>
         <h1 class="mt-6 text-5xl md:text-6xl">{c.name}</h1>

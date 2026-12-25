@@ -1,5 +1,5 @@
 /**
- * FlowNexa site configuration — the one file to edit for contact details,
+ * Flow Nexa site configuration — the one file to edit for contact details,
  * pricing, toggles and copy that appears in several places.
  *
  * Conventions
@@ -11,17 +11,6 @@
  *   (see .env.example and README.md). Only the variable names live here.
  */
 
-export type ServiceKey = "rag-chatbot" | "workflow-automation" | "data-insights" | "custom-software";
-
-export interface PackagePrice {
-  /** Starting price, in `pricing.currency`. Edit freely. */
-  from: number;
-  /** Short note under the price, e.g. "one-off". */
-  note: string;
-  /** Typical delivery time shown on the card. */
-  timeline: string;
-}
-
 export interface SocialLink {
   label: string;
   href: string;
@@ -30,12 +19,12 @@ export interface SocialLink {
 }
 
 export const site = {
-  name: "FlowNexa",
-  legalName: "FlowNexa",
+  name: "Flow Nexa",
+  legalName: "Flow Nexa",
   url: "https://flownexahere.live",
-  tagline: "AI chatbots and automations that handle your repetitive work",
+  tagline: "AI chatbots, automation and computer vision",
   description:
-    "FlowNexa is an AI engineering agency. We build RAG chatbots, AI agents, n8n and Python automations, data insights and custom software for small businesses and founders.",
+    "We build AI that takes repetitive work off your team: chatbots, automations and computer vision. Fixed quote before we start, and you own the code.",
   locale: "en",
   /** Where the agency is based (used in JSON-LD and the footer). */
   location: { country: "Pakistan", countryCode: "PK", servesWorldwide: true },
@@ -50,7 +39,7 @@ export const site = {
      */
     whatsappNumber: "923174100973",
     whatsappDisplay: "+92 317 410 0973",
-    whatsappMessage: "Hi FlowNexa, I'd like to talk about a project.",
+    whatsappMessage: "Hi Flow Nexa, I'd like to talk about a project.",
     /**
      * Free booking link (e.g. Cal.com free plan or Google Calendar appointment page).
      * While this is a TODO, "Book a call" buttons go to the contact form instead.
@@ -79,123 +68,66 @@ export const site = {
     ga4IdEnv: "PUBLIC_GA_ID",
   },
 
-  /** Founding-client offer banner on the home page. Set `enabled: false` to hide it. */
-  foundingOffer: {
-    enabled: true,
-    text: "Founding-client pricing for our first 3 projects.",
-    detail: "You pay the starting price; in return we ask for honest feedback we can quote.",
-  },
-
-  /** "Starting from" pricing. TODO(owner): confirm every number before launch. */
-  pricing: {
-    currency: "USD",
-    currencySymbol: "$",
-    packages: {
-      "rag-chatbot": { from: 300, note: "fixed scope", timeline: "1–2 weeks" },
-      "workflow-automation": { from: 200, note: "per workflow", timeline: "3–10 days" },
-      "data-insights": { from: 250, note: "fixed scope", timeline: "1–2 weeks" },
-      "custom-software": { from: 600, note: "quoted after a call", timeline: "from 3 weeks" },
-    } satisfies Record<ServiceKey, PackagePrice>,
-  },
-
-  /** Process steps shown on the home and services pages. */
+  /** Process steps shown on the home and pricing pages. */
   process: [
-    {
-      title: "Discovery",
-      time: "Day 1–2",
-      body: "A free 15-minute call, then a short written scope: what we will build, what it connects to, what “done” means and the fixed price.",
-    },
-    {
-      title: "Build",
-      time: "Week 1–2",
-      body: "We build on your real tools and data (or safe sample data) and share progress as we go, so there are no surprises at the end.",
-    },
-    {
-      title: "Review",
-      time: "2–3 days",
-      body: "You test it. We fix what you find and tune answers or rules until it behaves the way your business needs.",
-    },
-    {
-      title: "Handover",
-      time: "Final day",
-      body: "Code, credentials and a short walkthrough video or call. You own everything; we stay reachable for questions.",
-    },
+    { title: "Free call", body: "15 minutes about the work that slows you down." },
+    { title: "Written quote", body: "The plan, the timeline and one fixed price." },
+    { title: "We build", body: "You see progress as we go." },
+    { title: "Handover", body: "You test it, we fix what you find, and everything is yours." },
   ],
 
-  /** FAQ. TODO(owner): confirm the policy answers (deposits, ownership). */
+  /** Questions. The first four show on the home page, all of them on /pricing/. */
   faq: [
     {
       q: "How much does a project cost?",
-      a: "Each package has a fixed “starting from” price shown on this page. After a short call we send a written scope with a fixed quote, so you know the total before any work starts.",
+      a: "It depends on the work. After a short call you get a fixed quote in writing, before anything starts.",
+    },
+    {
+      q: "Who owns the code?",
+      a: "You do. After the final payment, you receive the source code, workflow files and admin access.",
+    },
+    {
+      q: "How do payments work?",
+      a: "Half to book your project, and half at handover after you have reviewed it. If you hire us through Fiverr or Contra, that platform’s payment rules apply.",
+    },
+    {
+      q: "What happens to our data?",
+      a: "We use only what the project needs and keep it in your own accounts where possible. It is never used to train public models. We delete our working copies after handover, and we can sign an NDA.",
     },
     {
       q: "How long does it take?",
-      a: "Most chatbot and automation packages ship in one to two weeks. Custom software takes longer; we give you a timeline in the written scope.",
+      a: "It depends on the size of the work. The timeline is written in your quote.",
     },
     {
-      q: "What happens to my data?",
-      a: "We only use the data needed for the project, keep it in your accounts wherever possible, never use it to train public models, and delete our working copies after handover. We are happy to sign an NDA.",
-    },
-    {
-      q: "Who owns the code and workflows?",
-      a: "You do. On final payment you receive the source code, workflow exports and admin access. Nothing is locked to our accounts.",
-    },
-    {
-      q: "How do deposits work?",
-      a: "We ask for a 50% deposit to book the work and the remaining 50% at handover, once you have reviewed it. Freelance-platform orders follow that platform’s payment protection instead.",
-    },
-    {
-      q: "Can we work through Fiverr, Contra or another platform?",
-      a: "Yes. If you found us on a freelance platform, we can run the project there. The scope and pricing stay the same.",
+      q: "What if the AI gives a wrong answer?",
+      a: "We test it before launch, show sources, and send uncertain questions to a person. No AI is right every time, so we agree in advance which decisions stay with your team.",
     },
   ],
 
-  /**
-   * Credentials strip on the About section. Use the exact wording of each
-   * certificate; never embellish. Empty list = strip hidden.
-   * TODO(owner): add DataCamp certifications, e.g.
-   * { issuer: "DataCamp", title: "Exact certificate title", year: 2025, url: "https://www.datacamp.com/certificate/..." }
-   */
-  credentials: [] as { issuer: string; title: string; year?: number; url?: string }[],
-
-  /** Founder / team block on About. Agency-safe info only (no personal contact details). */
-  founder: {
-    name: "Bilal Imran",
-    role: "Founder & AI Engineer",
-    story: [
-      "I started FlowNexa to build AI that does real work for small teams: answering the same customer questions, moving data between tools, and turning spreadsheets into decisions.",
-      "We treat every AI feature as a software engineering problem: clear inputs and outputs, fallbacks when the model is unsure, logging, and documentation you can hand to anyone. We work from Pakistan with clients worldwide.",
+  /** Measured results from our own ResearchRAG test. Change only with a new test run. */
+  results: {
+    items: [
+      { value: "88%", label: "of the time it found the right section" },
+      { value: "19 of 20", label: "questions with no answer were correctly declined" },
     ],
+    source: "Our own test: 60 questions across 50 research papers.",
   },
 
+  /** Tools shown in the moving row on the home page. Only list tools you actually use. */
+  tools: ["n8n", "Python", "LangChain", "OpenAI API", "WhatsApp API", "FastAPI", "PostgreSQL", "React", "Electron", "Pandas", "scikit-learn"],
+
+  /** Team. `photo` is a file name in src/assets/team, or null until there is one. */
   team: [
-    { name: "Bilal Imran", role: "Founder & AI Engineer", photo: "bilal-imran" },
-    { name: "Ijtaba Satti", role: "Co-Founder & Full Stack AI Developer", photo: "ijtaba-satti" },
+    { name: "Bilal Imran", role: "Founder and AI Engineer", photo: "bilal-imran" },
   ],
 
-  /** Tools shown in the skills strip. Only list tools you actually use. */
-  skills: [
-    "Python",
-    "n8n",
-    "LangChain",
-    "OpenAI API",
-    "Vector databases",
-    "FastAPI",
-    "WhatsApp API",
-    "PostgreSQL",
-    "React",
-    "Electron",
-    "Pandas",
-    "scikit-learn",
-  ],
-
-  /** CricNexa teaser copy (route /cricnexa). Keep claims modest. */
+  /** CricNexa is off the site for now (see src/pages/_cricnexa.astro). */
   cricnexa: {
     name: "CricNexa",
     status: "In development",
     headline: "Cricket scoring and match analytics for clubs, academies and tournaments.",
     intro:
-      "CricNexa is a product we are building at FlowNexa. The goal is simple: make it easy to score a match ball by ball and turn those scores into useful stats for players, coaches and organisers.",
+      "CricNexa is a product we are building at Flow Nexa. The goal is simple: make it easy to score a match ball by ball and turn those scores into useful stats for players, coaches and organisers.",
     plannedFeatures: [
       { title: "Ball-by-ball scoring", body: "A simple scoring screen designed for match-day use." },
       { title: "Player and team stats", body: "Batting, bowling and match summaries built from the scores you enter." },
@@ -218,24 +150,5 @@ export const whatsappUrl = (message: string = site.contact.whatsappMessage) =>
 export const bookingHref = (): string =>
   isTodo(site.contact.bookingUrl) ? "/contact/?topic=call#contact-form" : site.contact.bookingUrl;
 
-/**
- * The one primary call-to-action label used site-wide. Honest about what
- * happens: until a real booking link exists, visitors request a call by form.
- */
-export const callCta = (short = false): string =>
-  isTodo(site.contact.bookingUrl)
-    ? short
-      ? "Request a call"
-      : "Request a free 15-min call"
-    : short
-      ? "Book a call"
-      : "Book a free 15-min call";
-
-/** Small line under the primary CTA explaining what happens next. */
-export const callCtaNote = (): string =>
-  isTodo(site.contact.bookingUrl)
-    ? `We'll reply ${site.contact.replyTime} with a few times that suit you.`
-    : "Pick a time that suits you. No preparation needed.";
-
-export const formatPrice = (amount: number) =>
-  `${site.pricing.currencySymbol}${amount.toLocaleString("en-US")}`;
+/** The one primary call-to-action label used site-wide. */
+export const callCta = "Request a free call";

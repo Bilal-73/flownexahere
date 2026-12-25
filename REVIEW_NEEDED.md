@@ -2,7 +2,7 @@
 
 Everything below is a placeholder, an assumption, or migrated content whose label needs your confirmation. Nothing here was invented as fact; where a value was needed to make the page work, it is marked so you can replace it.
 
-Files to edit: `src/config/site.ts` (config), `src/content/projects/*.md` (projects), `src/content/services/*.md` (packages).
+Files to edit: `src/config/site.ts` (config), `src/content/projects/*.md` (projects), `src/config/services.ts` (services).
 
 ## 1. Placeholders in `src/config/site.ts`
 
@@ -18,23 +18,25 @@ Links with a `TODO` value are **hidden in production** and shown with a yellow T
 | `social[Contra]` | `TODO_CONTRA_PROFILE_URL` | Contra profile, or delete the line. |
 | `social[PeoplePerHour]` | `TODO_PEOPLEPERHOUR_PROFILE_URL` | PeoplePerHour profile, or delete the line. |
 | `social[Freelancer]` | `TODO_FREELANCER_PROFILE_URL` | Freelancer profile, or delete the line. |
-| `credentials` | empty (strip hidden) | Add your DataCamp certifications with the **exact** certificate titles and verification URLs. |
+
+## 1b. Open questions from the December 2026 redesign
+
+- May the AI PR Reviewer screenshots stay public? The workflow picture is on the home and work pages, and the screenshots are on its case study page.
+- Is the rule "We do not take on projects that identify people by their face" yours?
+- Which email should show? Now `flownexahere@gmail.com`.
+- Left out because the information is missing: free support period after handover, monthly running costs, computer vision demo, accuracy of the resume screener, short bios and profile links.
+- PosNexa, Nizam and CricNexa are off the site. Their files stay, and their addresses go to the home page (`netlify.toml`).
 
 ## 2. Business decisions to confirm (shown on the site)
 
 | Item | Where | Current text / value |
 | --- | --- | --- |
-| **Pricing** (placeholder numbers) | `pricing.packages` | RAG Chatbot from $300 (1–2 weeks) · Workflow Automation from $200 per workflow (3–10 days) · Data & AI Insights from $250 (1–2 weeks) · Custom Software from $600 (from 3 weeks). Currency USD. |
-| Package scope | `src/content/services/*.md` | e.g. "Trained on up to 50 pages", "Dashboard with the 5–8 numbers that matter". Adjust to what you actually include. |
-| Founding-client banner | `foundingOffer` | Enabled: "Taking 3 projects this month at founding-client pricing." Turn off (`enabled: false`) when it's no longer true. |
+| Package scope | `src/config/services.ts` | e.g. "Trained on up to 50 pages", "The 5 to 8 numbers that matter to you". Adjust to what you actually include. |
 | Deposit policy | `faq` | "50% deposit, 50% at handover; platform orders follow the platform's protection." |
 | Data policy | `faq` | "Keep data in your accounts where possible, never train public models on it, delete working copies after handover, happy to sign an NDA." |
 | Code ownership | `faq` | "You own the code, workflow exports and admin access on final payment." |
-| Process timelines | `process` | Discovery day 1–2, Build week 1–2, Review 2–3 days, Handover final day. |
 | Reply time | `contact.replyTime` | "within 24 hours" (carried over from the old site). |
 | Privacy retention | `src/pages/privacy.astro` | Enquiries deleted after 12 months if no project; waitlist emails deleted at launch or on request. |
-| Founder story | `founder.story` | Short neutral text written from the old About page. Rewrite in your own words if you like. |
-| Skills strip | `skills` | Python, n8n, LangChain, OpenAI API, Vector databases, FastAPI, WhatsApp API, PostgreSQL, React, Electron, Pandas, scikit-learn. Remove anything you don't actually use. |
 
 ## 3. Migrated projects: confirm type and status
 
@@ -54,9 +56,9 @@ None of the old copy names a client (the "Client Challenge" sections describe ge
 | CricNexa | `cricnexa.md` | product / in-development | Links to /cricnexa. |
 | Nizam by FlowNexa (was ProNexa) | `nizam.md` | product / in-development | Full page written from the owner's README (encrypted offline-first Android organiser). Past MVP, not live yet. Add screenshots as `cover`/`gallery` and a Play Store link (`links.demo`) when available. |
 
-### Projects refresh (Oct 2026)
+### Projects refresh (Oct 2026, order changed again in Dec 2026)
 
-The /work list and home page now show, in this order: ResearchRAG, MediTranscribe, NeuroSymbolic VQA, AI Resume Classification, AI PR Reviewer & Auto-Fixer. Products: PosNexa, Nizam (renamed from ProNexa), CricNexa.
+The /work list and home page now show, in this order: ResearchRAG, AI PR Reviewer, Resume screener, MediTranscribe, NeuroSymbolic VQA. The products are off the site for now.
 
 Projects with `listed: false` are kept out of every listing but their files (and case-study pages, if any) still exist: AIPHA, Ticket Automation, AuditX, LeadScraper, Clinify, Fashion Stylist and the drafts in section 4. Set `listed: true` to bring one back.
 
@@ -87,13 +89,11 @@ Each has `status: draft`, `listed: false` and TODO sections. They are not in any
 
 | Asset | Status |
 | --- | --- |
-| Logo | Uses the orbital SVG mark already on the old site (`public/favicon.svg`, `src/components/Logo.astro`). The old `FlowNexalogo.png` was white-on-transparent and isn't used. Supply a master SVG wordmark if you have one. |
-| General Sans font | Couldn't be downloaded (Fontshare blocked from the build environment). Site uses self-hosted Inter. To restore: add `GeneralSans-Variable.woff2` to `public/fonts/` and follow the note in `src/styles/global.css`. |
-| Default OG image | Generated at build time (`/og/default.png`). Replace with a designed one by swapping the endpoint for a static `public/og/default.png` if you want. |
+| Logo | New Flow Nexa logo from `brand/logo/svg`. |
+| Default share image | Built from the opening scene and headline (`src/pages/og/default.png.ts`). |
 | Per-project OG images | Generated from title + cover. |
-| Covers for card-only projects and drafts | Branded placeholder shown. Add `cover` images when available. |
-| CricNexa visuals | Abstract graphic only (no fake screenshots). Add real screenshots when the product exists. |
-| Team photos | Bilal and Ijtaba (Usama removed at the owner's request). Personal emails, phones and social links from the old Team page were **removed** (agency site must not use personal accounts). |
+| Covers for projects | Projects without a cover show text only. Add `cover` images when available. |
+| Second team member | Hidden for now at the owner's request (December 2026). To add someone: a line in `team` in `site.ts` and a 4:5 photo in `src/assets/team/`. |
 
 ## 6. Launch tasks (Netlify / DNS)
 
@@ -101,7 +101,7 @@ Each has `status: draft`, `listed: false` and TODO sections. They are not in any
 - [ ] Set `PUBLIC_CF_BEACON_TOKEN` (Cloudflare Web Analytics) in Netlify env vars and redeploy.
 - [ ] (Optional) Set `PUBLIC_GA_ID` for GA4.
 - [ ] Merge this branch into `main` (or set it as the production branch) and confirm the deploy.
-- [ ] Check old links redirect: `/portfolio`, `/portfolio/salesmint` (→ `/work/posnexa/`), `/team`.
+- [ ] Check old links redirect: `/portfolio`, `/portfolio/salesmint` (→ home page), `/team`.
 - [ ] If the old Netlify Function env vars (`GMAIL_USER`, `GMAIL_PASSWORD`, `RESEND_API_KEY`) are set in Netlify, delete them: the function no longer exists. **Revoke that Gmail app password** in your Google account.
 - [ ] Submit `https://flownexahere.live/sitemap-index.xml` in Google Search Console (free).
 - [ ] Update the portfolio link on Fiverr, Freelancer, PeoplePerHour, Contra and LinkedIn, and test the preview card (LinkedIn Post Inspector).

@@ -1,15 +1,16 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ContactSection from "@/components/sections/ContactSection.astro";
-import Faq from "@/components/sections/Faq.astro";
+import ContactScene from "@/components/sections/ContactScene.astro";
+import Questions from "@/components/sections/Questions.astro";
 import { breadcrumbLd } from "@/lib/schema";
 ---
 
 <BaseLayout
-  title="Contact FlowNexa: book a free 15-min call"
-  description="Tell us about the repetitive work you want automated. Free 15-minute call, reply within 24 hours, via form, WhatsApp or email."
+  title="Contact Flow Nexa: book a free 15-minute call"
+  description="Tell us about the work that eats your week. We reply within 24 hours, by form, WhatsApp or email."
   jsonLd={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact/" }])]}
+  photoTop
 >
-  <ContactSection headingLevel="h1" title="Let's talk about your workflow." />
-  <Faq />
+  <ContactScene headingLevel="h1" />
+  <Questions />
 </BaseLayout>

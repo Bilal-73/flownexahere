@@ -22,7 +22,7 @@ This copies `src/content/projects/_template.md`, sets the title and date, marks 
   ```
 
 - Optional: `banner` (wide image for the top of the case study) and `gallery` (extra screenshots, each with `alt`).
-- No image yet? Leave `cover` out; a branded placeholder is shown.
+- No image yet? Leave `cover` out; the page simply shows no image.
 
 ## 3. Fill in the frontmatter (2 minutes)
 
@@ -55,3 +55,7 @@ npm run dev          # http://localhost:4321/work/invoice-bot/  (drafts are visi
 ```
 
 When it looks right, change `status: draft` to `status: demo` (or `live`), commit and push. Netlify rebuilds automatically; the project appears on /work, in the sitemap, and gets its own share image at `/og/work/invoice-bot.png`.
+
+## Show it on the work section
+
+The large cards on the home page and `/work/` come from `src/config/stories.ts`: add an entry with the project file name, a short title and two or three plain sentences. Its small demo is a block in `src/components/ProjectDemo.astro`. Without a story, the project page still works and opens with its cover picture and full text.

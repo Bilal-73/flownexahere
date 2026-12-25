@@ -31,6 +31,10 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Short name for lists and the footer. Defaults to `title`. */
+      shortTitle: z.string().optional(),
+      /** One plain sentence for the work list. Defaults to `summary`. */
+      brief: z.string().max(200).optional(),
       /** One or two sentences for cards, meta description and OG image. */
       summary: z.string().max(240),
       /** Short label shown above the title, e.g. "AI POS system". */
@@ -71,29 +75,6 @@ const projects = defineCollection({
     }),
 });
 
-/** Service packages. Prices live in src/config/site.ts (pricing.packages[key]). */
-const services = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/services" }),
-  schema: z.object({
-    key: z.enum(["rag-chatbot", "workflow-automation", "data-insights", "custom-software"]),
-    title: z.string(),
-    /** Small secondary line naming the tech, for visitors who care. */
-    stack: z.string().optional(),
-    summary: z.string(),
-    /** Highlight this package as the suggested starting point. */
-    recommended: z.boolean().default(false),
-    /** What the fixed-scope package includes. */
-    includes: z.array(z.string()).min(1),
-    /** Good fit for… */
-    idealFor: z.string(),
-    order: z.number(),
-    /** Smaller "also available" card on the home page. */
-    secondary: z.boolean().default(false),
-    /** Matching tag on projects, used to show related work. */
-    projectTag: z.enum(SERVICE_TAGS),
-  }),
-});
-
 /** Blog-ready collection. No public route until the first non-draft post exists. */
 const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/blog" }),
@@ -109,4 +90,4 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { projects, services, blog };
+export const collections = { projects, blog };

@@ -145,7 +145,7 @@ function initForms() {
       } catch {
         if (status)
           status.textContent =
-            "Sorry, that didn't send. Please try again, or use WhatsApp or email instead.";
+            "Your request was not sent. Please try again, or message us on WhatsApp.";
       } finally {
         submit?.removeAttribute("disabled");
       }

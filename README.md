@@ -1,8 +1,8 @@
-# FlowNexa website
+# Flow Nexa website
 
-Source for [flownexahere.live](https://flownexahere.live), the site of FlowNexa, an AI engineering agency.
+Source for [flownexahere.live](https://flownexahere.live), the site of Flow Nexa, an AI engineering agency.
 
-- **Stack:** [Astro](https://astro.build) (static output) + TypeScript + Tailwind CSS v4. No client framework; a few lines of vanilla TypeScript handle the menu, filters, forms and analytics consent.
+- **Stack:** [Astro](https://astro.build) (static output) + TypeScript + Tailwind CSS v4. No client framework; a few lines of vanilla TypeScript handle the menu, services list, forms and analytics consent.
 - **Hosting:** Netlify (free tier). Forms: Netlify Forms. Analytics: Cloudflare Web Analytics (free, cookieless), optional GA4.
 - Every page is pre-rendered HTML, so search engines and link previews (LinkedIn, Fiverr, WhatsApp) see the full content.
 
@@ -21,16 +21,16 @@ npm run preview    # serve dist/ locally
 
 ```
 src/
-  config/site.ts          ← contact details, socials, pricing, toggles, FAQ, CricNexa copy
+  config/site.ts          ← contact details, socials, toggles, FAQ, team, test results
+  config/services.ts      ← the five services: photos, copy, service pages
   content/projects/*.md   ← one file per project / case study (see docs/ADDING_A_PROJECT.md)
-  content/services/*.md   ← the four service packages (prices come from site.ts)
   content/blog/           ← blog-ready collection (no public route yet)
   content.config.ts       ← Zod schemas for the collections
-  pages/                  ← routes: /, /work, /work/[slug], /services, /about, /contact,
-                             /cricnexa, /privacy, /thanks, 404, robots.txt, og/*.png
+  pages/                  ← routes: /, /work, /work/[slug], /services, /services/[service],
+                             /pricing, /about, /contact, /privacy, /thanks, 404, robots.txt, og/*.png
   components/             ← layout pieces, forms, cards; components/sections/ = page sections
   scripts/site.ts         ← progressive enhancements (forms, menu, consent, CTA tracking)
-  styles/global.css       ← brand tokens (light + dark) and base styles
+  styles/global.css       ← brand tokens and base styles
 public/                   ← favicons and static files copied as-is
 netlify.toml              ← build settings, redirects, headers
 ```
@@ -40,11 +40,9 @@ netlify.toml              ← build settings, redirects, headers
 | To change… | Edit |
 | --- | --- |
 | Email, WhatsApp, booking link, socials | `src/config/site.ts` → `contact`, `social` |
-| Prices and timelines | `src/config/site.ts` → `pricing.packages` |
 | Founding-client banner on/off | `src/config/site.ts` → `foundingOffer.enabled` |
-| FAQ, process steps, skills, credentials, team | `src/config/site.ts` |
-| Service package copy | `src/content/services/*.md` |
-| CricNexa teaser | `src/config/site.ts` → `cricnexa` |
+| FAQ, process steps, team, test results | `src/config/site.ts` |
+| Services and service pages | `src/config/services.ts` |
 | Projects | `src/content/projects/*.md`, see [docs/ADDING_A_PROJECT.md](docs/ADDING_A_PROJECT.md) |
 
 Values starting with `TODO` are placeholders: links with a TODO value are hidden in production and flagged in dev. The full list is in [REVIEW_NEEDED.md](REVIEW_NEEDED.md).
@@ -73,10 +71,7 @@ Paid Netlify Analytics is not used.
 
 ## Forms (Netlify Forms)
 
-Two forms are detected automatically at deploy time because they're plain HTML in the build:
-
-- `contact`: home, /contact, /services, /about
-- `cricnexa-waitlist`: /cricnexa
+One form, `contact`, is detected automatically at deploy time because it is plain HTML in the build. It is on the home page and most other pages.
 
 Spam protection: a hidden honeypot field (`bot-field`) plus Netlify's built-in spam filter. With JavaScript, forms submit in place and show a success message; without it they post normally and land on `/thanks/`.
 
@@ -85,7 +80,7 @@ Spam protection: a hidden honeypot field (`bot-field`) plus Netlify's built-in s
 ## Quality checks
 
 - `npm run build` runs `astro check` (TypeScript) before building, and content schemas fail the build on bad frontmatter.
-- Lighthouse (local production preview, Oct 2026): 100 / 100 / 100 / 100 (Performance, Accessibility, Best Practices, SEO) on the home page and `/work/salesmint/` (now `/work/posnexa/`), mobile and desktop.
+- Lighthouse (local production preview, Oct 2026): 100 / 100 / 100 / 100 (Performance, Accessibility, Best Practices, SEO) on the old design. Not measured again since the December 2026 redesign.
 
 ## Adding interactivity later
 

@@ -1,98 +1,383 @@
 ---
-import Logo from "./Logo.astro";
-import Icon from "./Icon.astro";
+import logo from "@/assets/brand/flow-nexa-horizontal-black.svg?url";
+import logoLight from "@/assets/brand/flow-nexa-horizontal-dark-bg.svg?url";
+import { Image } from "astro:assets";
+import { services } from "@/config/services";
 import { bookingHref, callCta, site } from "@/config/site";
 
+interface Props {
+  /** Sit on top of the page's opening photo (wide screens only). */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+
 const nav = [
-  { label: "Work", href: "/work/" },
   { label: "Services", href: "/services/" },
+  { label: "Built by us", href: "/work/" },
   { label: "About", href: "/about/" },
-  { label: "CricNexa", href: "/cricnexa/" },
   { label: "Contact", href: "/contact/" },
 ];
-
 const path = Astro.url.pathname;
-const isActive = (href: string) => path === href || path.startsWith(href);
+const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
 const booking = bookingHref();
-const external = booking.startsWith("http");
+const newTab = booking.startsWith("http") ? { target: "_blank", rel: "noopener" } : {};
 ---
 
-<header class="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
-  <div class="container-page flex h-16 items-center justify-between gap-4">
-    <a href="/" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight" aria-label={`${site.name} home`}>
-      <Logo class="h-8 w-8" />
-      <span>{site.name}</span>
+<header class:list={["head", { overlay }]} data-head>
+  <div class="container-page bar">
+    <a href="/" class="logo" aria-label={`${site.name} home`}>
+      <img src={overlay ? logoLight : logo} alt="" width="200" height="34" />
     </a>
-
-    <nav aria-label="Main" class="hidden md:block">
-      <ul class="flex items-center gap-1">
-        {
-          nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                class:list={[
-                  "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                  isActive(item.href)
-                    ? "bg-muted text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                ]}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div class="flex items-center gap-2">
-      <a
-        href={booking}
-        class="btn btn-primary !min-h-10 !px-4 !py-2 text-sm"
-        data-track="header_call"
-        {...external ? { target: "_blank", rel: "noopener" } : {}}
-      >
-        {callCta(true)}
-      </a>
-
-      <details class="group relative md:hidden" data-mobile-menu>
-        <summary
-          class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-border bg-card [&::-webkit-details-marker]:hidden"
-          aria-label="Menu"
-        >
-          <Icon name="menu" class="h-5 w-5 group-open:hidden" />
-          <Icon name="x" class="hidden h-5 w-5 group-open:block" />
-        </summary>
-        <div class="absolute right-0 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-[var(--radius-card)] border border-border bg-card p-2 shadow-[0_8px_14px_-8px_rgb(0_0_0/0.22)]">
-          <nav aria-label="Mobile">
-            <ul>
-              {
-                nav.map((item) => (
+    <nav class="wide" aria-label="Main">
+      {
+        nav.map((item) =>
+          item.href === "/services/" ? (
+            <div class="drop" data-drop>
+              <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+              <button type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show all services">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+              <ul id="services-menu">
+                {services.map((s) => (
                   <li>
-                    <a
-                      href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      class="block rounded-lg px-3 py-3 text-base font-medium hover:bg-muted aria-[current=page]:text-accent"
-                    >
-                      {item.label}
+                    <a href={s.href}>
+                      <Image src={s.photo} alt="" width={160} height={120} fit="cover" position="right bottom" loading="lazy" />
+                      {s.name}
                     </a>
                   </li>
-                ))
-              }
-            </ul>
-          </nav>
-          <a
-            href={booking}
-            class="btn btn-primary mt-2 w-full"
-            data-track="mobile_menu_call"
-            {...external ? { target: "_blank", rel: "noopener" } : {}}
-          >
-            {callCta()}
-          </a>
-        </div>
-      </details>
-    </div>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+          ),
+        )
+      }
+    </nav>
+    <a href={booking} class="btn btn-primary call" data-track="header_call" {...newTab}>{callCta}</a>
+    <details class="menu" data-mobile-menu>
+      <summary>Menu</summary>
+      <nav aria-label="Phone">
+        {
+          nav.map((item) =>
+            item.href === "/services/" ? (
+              <div class="fold" data-drop>
+                <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+                <button type="button" aria-expanded="false" aria-controls="services-fold" aria-label="Show all services">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <ul id="services-fold">
+                  {services.map((s) => (
+                    <li>
+                      <a href={s.href}>{s.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+            ),
+          )
+        }
+        <a href={booking} data-track="mobile_menu_call" {...newTab}>{callCta}</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<script>
+  // Services arrow: opens on hover (mouse), click, tap or Enter. Escape or a click elsewhere closes it.
+  document.querySelectorAll<HTMLElement>("[data-drop]").forEach((drop) => {
+    const button = drop.querySelector("button")!;
+    const set = (open: boolean) => {
+      drop.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+    const floats = drop.classList.contains("drop");
+    let timer = 0;
+    let hovered = false;
+    button.addEventListener("click", () => set(hovered || !drop.classList.contains("open")));
+    if (!floats) return;
+    drop.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(timer);
+      hovered = true;
+      set(true);
+    });
+    drop.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hovered = false;
+      timer = window.setTimeout(() => set(false), 180);
+    });
+    drop.addEventListener("focusout", (e) => {
+      if (!hovered && !drop.contains(e.relatedTarget as Node)) set(false);
+    });
+    document.addEventListener("pointerdown", (e) => !drop.contains(e.target as Node) && set(false));
+    drop.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !drop.classList.contains("open")) return;
+      set(false);
+      button.focus();
+    });
+  });
+
+  // The menu slides away while you read down and comes back as soon as you scroll up.
+  const head = document.querySelector<HTMLElement>("[data-head]");
+  if (head) {
+    const set = (away: boolean, solid: boolean) => {
+      head.classList.toggle("away", away);
+      head.classList.toggle("solid", solid);
+    };
+    let last = scrollY;
+    addEventListener(
+      "scroll",
+      () => {
+        const y = scrollY;
+        if (head.querySelector("details[open]")) last = y;
+        else if (y <= 0) set(false, false);
+        else if (y > last + 6 && y > 140) set(true, false);
+        else if (y < last - 6 && y > 0 && head.classList.contains("away")) set(false, true);
+        if (Math.abs(y - last) > 6) last = y;
+      },
+      { passive: true },
+    );
+    head.addEventListener("focusin", () => head.classList.contains("away") && set(false, true));
+  }
+</script>
+
+<style>
+  .head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--background);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    min-height: 5.5rem;
+  }
+  .logo img {
+    width: 10rem;
+    height: auto;
+  }
+  .wide {
+    display: flex;
+    gap: 1.9rem;
+    margin-left: auto;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .wide a {
+    padding-block: 0.6rem;
+  }
+  .wide a:hover,
+  .wide a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .drop,
+  .fold {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .drop button {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 2.5rem;
+    margin-right: -0.5rem;
+    cursor: pointer;
+  }
+  button svg {
+    width: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+  }
+  .open button svg {
+    transform: rotate(180deg);
+  }
+  .drop ul {
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    display: none;
+    width: 19rem;
+    padding: 0.6rem;
+    border-radius: 0.875rem;
+    background: #fff;
+    box-shadow: 0 18px 44px rgb(5 15 20 / 0.24);
+    color: var(--foreground);
+    --ring: #047857;
+  }
+  .drop.open ul {
+    display: block;
+  }
+  .drop li a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .drop li a:hover {
+    background: var(--muted);
+    text-decoration: none;
+  }
+  .drop li :global(img) {
+    width: 4rem;
+    height: 3rem;
+    border-radius: 0.375rem;
+    object-fit: cover;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drop.open ul {
+      animation: open 0.2s;
+    }
+  }
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  .call {
+    min-height: 2.75rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9375rem;
+  }
+  .menu {
+    display: none;
+    margin-left: auto;
+  }
+  .menu summary {
+    padding-block: 0.75rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu nav {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    display: grid;
+    padding: 0.5rem var(--gutter) 1.75rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+  }
+  .menu nav a {
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--muted);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .fold {
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--muted);
+  }
+  .menu nav .fold > a {
+    flex: 1;
+    border: 0;
+  }
+  .fold button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-right: -0.75rem;
+    cursor: pointer;
+  }
+  .fold button svg {
+    width: 1.5rem;
+  }
+  .fold ul {
+    display: none;
+    width: 100%;
+    padding-bottom: 0.75rem;
+  }
+  .fold.open ul {
+    display: block;
+  }
+  .menu nav .fold li a {
+    display: block;
+    padding: 0.6rem 0 0.6rem 1rem;
+    border: 0;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+  .menu nav a[aria-current] {
+    color: var(--accent);
+  }
+  /* On top of the dark opening */
+  .overlay {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    background: none;
+    color: #fff;
+    --ring: #34d399;
+  }
+  .overlay .call {
+    background: #fff;
+    color: var(--foreground);
+  }
+  .overlay .menu nav {
+    background: var(--inverse);
+    border-color: #24393f;
+  }
+  .overlay .menu nav a,
+  .overlay .fold {
+    border-color: #24393f;
+  }
+  .overlay .menu nav a[aria-current] {
+    color: #34d399;
+  }
+  .solid {
+    border-bottom: 1px solid var(--border);
+  }
+  .overlay:is(.away, .solid) {
+    position: fixed;
+    border-color: #1b3037;
+    background: #061417;
+  }
+  .away {
+    transform: translateY(-101%);
+  }
+  .away,
+  .solid {
+    transition: transform 0.3s;
+  }
+  .solid .bar {
+    min-height: 4.25rem;
+  }
+  @media (max-width: 900px) {
+    .wide,
+    .call {
+      display: none;
+    }
+    .menu {
+      display: block;
+    }
+    .bar {
+      min-height: 5rem;
+    }
+    .menu nav {
+      max-height: calc(100svh - 5rem);
+      overflow-y: auto;
+    }
+    .logo img {
+      width: 9.5rem;
+    }
+  }
+</style>

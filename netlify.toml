@@ -1,4 +1,4 @@
-# Netlify configuration for the FlowNexa static Astro site.
+# Netlify configuration for the Flow Nexa static Astro site.
 # Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
 
 [build]
@@ -21,17 +21,58 @@
   to = "/work/"
   status = 301
 
-# SalesMint was renamed PosNexa (a FlowNexa product). Listed before the
-# generic rules so old links go straight to the new page in one hop.
+# PosNexa, Nizam and CricNexa are off the site for now, so their addresses go
+# to the home page. 302 = temporary: delete these rules to bring a product back.
+# Listed before the generic rules so old links go there in one hop.
 [[redirects]]
   from = "/portfolio/salesmint"
-  to = "/work/posnexa/"
-  status = 301
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/portfolio/posnexa"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/portfolio/pronexa"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/portfolio/nizam"
+  to = "/"
+  status = 302
 
 [[redirects]]
   from = "/work/salesmint"
-  to = "/work/posnexa/"
-  status = 301
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/work/posnexa"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/work/pronexa"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/work/nizam"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/work/cricnexa"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/cricnexa"
+  to = "/"
+  status = 302
 
 [[redirects]]
   from = "/portfolio/*"
@@ -78,6 +119,11 @@
   for = "/og/*"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"
 
 [[headers]]
   for = "/*.png"

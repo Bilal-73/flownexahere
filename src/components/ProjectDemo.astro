@@ -1,0 +1,443 @@
+---
+/** A small screen that plays how one project works. Example content only, so it is hidden from screen readers. */
+import { getImage, Image } from "astro:assets";
+import close from "@/assets/projects/pr-review-automation/close.png";
+import closePhone from "@/assets/projects/pr-review-automation/close-phone.png";
+import boxes from "@/assets/scenes/vision-check.jpg";
+interface Props {
+  /** File name in src/content/projects */
+  id: string;
+  /** The demo sits on a white background */
+  onLight?: boolean;
+}
+const { id, onLight = false } = Astro.props;
+const phonePicture = await getImage({ src: closePhone, format: "webp", quality: 88 });
+---
+
+<div class:list={["demo", { "on-light": onLight }]} data-demo aria-hidden="true">
+  {id === "research-rag" && (
+    <div class="win">
+      <p class="q a1">Which method scored best in Table 3?</p>
+      <div class="papers a2">
+        {Array.from({ length: 20 }, (_, n) => (
+          <i class={n === 13 ? "hit" : undefined} style={`--n:${n}`} />
+        ))}
+      </div>
+      <p class="r a3">
+        The second method, by a clear margin.
+        <b>Paper 14, Results, Table 3</b>
+      </p>
+      <p class="q a4">Who won the match last night?</p>
+      <p class="r no a5">The papers do not answer this.</p>
+    </div>
+  )}
+  {id === "pr-review-automation" && (
+    <div class="flow">
+      <div class="shot">
+        <picture>
+          <source media="(max-width: 560px)" srcset={phonePicture.src} width={closePhone.width} height={closePhone.height} />
+          <Image src={close} alt="" widths={[640, 960, close.width]} sizes="(min-width: 1101px) 48vw, 90vw" quality={88} />
+        </picture>
+      </div>
+      <ul>
+        <li class="a1">Code change opened</li>
+        <li class="a2">Every file reviewed</li>
+        <li class="a3">Summary sent to the team</li>
+        <li class="a4">Fixes ready to approve</li>
+      </ul>
+    </div>
+  )}
+  {id === "resume-screener" && (
+    <div class="win split">
+      <div class="sheet">
+        <i class="scan" />
+        <b>Ava Example</b>
+        <s style="width:80%" />
+        <s style="width:60%" />
+        <em class="a2">ava@example.com</em>
+        <em class="a2">+00 000 000 000</em>
+        <s />
+        <s style="width:90%" />
+        <s style="width:70%" />
+        <s style="width:85%" />
+      </div>
+      <div>
+        <p class="cap a3">Best match</p>
+        <ul class="bars">
+          {[["Data science", 92], ["Engineering", 48], ["Marketing", 16]].map(([n, w]) => (
+            <li class="a3">
+              {n}
+              <i style={`--w:${w}%`} />
+            </li>
+          ))}
+        </ul>
+        <p class="cap a4">Contact details</p>
+        <p class="a4">ava@example.com</p>
+        <p class="a4">+00 000 000 000</p>
+      </div>
+    </div>
+  )}
+  {id === "meditranscribe" && (
+    <div class="win split">
+      <div>
+        <div class="wave">
+          {Array.from({ length: 22 }, (_, n) => (
+            <i style={`--k:${(n * 7) % 11};--d:${(n * 5) % 9}`} />
+          ))}
+        </div>
+        <p class="q a1">What brings you in today?</p>
+        <p class="r a2">I have had a cough for five days.</p>
+        <p class="q a3">Any medicine so far?</p>
+        <p class="r a4">No, nothing yet.</p>
+      </div>
+      <dl class="notes">
+        <div class="a2">
+          <dt>Reason for visit</dt>
+          <dd>Cough</dd>
+        </div>
+        <div class="a3">
+          <dt>How long</dt>
+          <dd>5 days</dd>
+        </div>
+        <div class="a4">
+          <dt>Medicine</dt>
+          <dd>None</dd>
+        </div>
+        <div class="a5">
+          <dt>Status</dt>
+          <dd>Ready for the doctor to check</dd>
+        </div>
+      </dl>
+    </div>
+  )}
+  {id === "neurosymbolic-vqa" && (
+    <div class="win">
+      <p class="q a1">Can every box be shipped?</p>
+      <div class="pic">
+        <Image src={boxes} alt="" widths={[640, 1200]} sizes="(min-width: 901px) 50vw, 90vw" />
+        {[[0, 5, 8.8, 25], [6.7, 11, 16, 26], [21, 17, 16.4, 27], [37, 23.5, 17, 29], [54.8, 31, 17.7, 28], [76.6, 39, 18.8, 34]].map(([l, t, w, h]) => (
+          <i class="a2" style={`left:${l}%;top:${t}%;width:${w}%;height:${h}%`} />
+        ))}
+        <i class="bad a3" style="left:58%;top:54%;width:21%;height:41%" />
+      </div>
+      <p class="rule a4">
+        <span>Found: 7 boxes</span>
+        <span>Rule: damaged boxes stay here</span>
+      </p>
+      <p class="r a5">No. 6 can go, 1 is damaged.</p>
+    </div>
+  )}
+</div>
+
+<script>
+  import "@/scripts/live";
+</script>
+
+<style>
+  /* ---- demos ---- */
+  .demo {
+    display: grid;
+    align-items: center;
+    min-width: 0;
+    font-size: clamp(1rem, 1.05vw, 1.1875rem);
+    line-height: 1.4;
+  }
+  .win {
+    display: grid;
+    align-content: center;
+    gap: 0.85rem;
+    min-height: clamp(20rem, 23vw, 27rem);
+    padding: clamp(1.1rem, 2vw, 2.25rem);
+    border-radius: 0.75rem;
+    background: #fff;
+    color: var(--foreground);
+  }
+  .on-light .win {
+    background: #e9f0ed;
+  }
+  .split {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  .q,
+  .r {
+    width: fit-content;
+    max-width: 90%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.75rem;
+  }
+  .q {
+    background: #e9f0ed;
+  }
+  .on-light .q {
+    background: #fff;
+  }
+  .r {
+    justify-self: end;
+    margin-left: auto;
+    background: var(--accent);
+    color: #fff;
+  }
+  .r b {
+    display: block;
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid #5fb59b;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .r.no {
+    background: #0a1d24;
+  }
+  .split :is(.q, .r) {
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+  }
+  .papers {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 2.5rem));
+    gap: 0.5rem;
+  }
+  .papers i {
+    aspect-ratio: 3 / 4;
+    border-radius: 2px;
+    background: #cfdcd7;
+  }
+  .papers .hit {
+    background: #10b981;
+    transform: scale(1.25);
+  }
+  .shot {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #171717;
+  }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .flow ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+  .flow li {
+    padding: 0.8rem 0.9rem;
+    border-top: 4px solid #10b981;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: #12323b;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .sheet {
+    position: relative;
+    display: grid;
+    gap: 0.7rem;
+    overflow: hidden;
+    padding: 1.4rem 1.2rem;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgb(5 15 20 / 0.13);
+  }
+  .sheet s {
+    height: 0.45rem;
+    border-radius: 2px;
+    background: #d7e1dd;
+  }
+  .sheet em {
+    width: fit-content;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    background: #a7f3d0;
+    font-size: 0.875rem;
+    font-style: normal;
+  }
+  .scan {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: #10b981;
+    opacity: 0;
+  }
+  .cap {
+    margin-block: 0.75rem 0.35rem;
+    font-weight: 600;
+  }
+  .bars li {
+    margin-bottom: 0.7rem;
+    font-size: 0.9375rem;
+  }
+  .bars i {
+    display: block;
+    height: 0.7rem;
+    margin-top: 0.25rem;
+    border-radius: 3px;
+    background: linear-gradient(#9fb5ae, #9fb5ae) no-repeat 0 0 / var(--w) 100%;
+  }
+  .bars li:first-child i {
+    background-image: linear-gradient(#047857, #047857);
+  }
+  .wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 2.75rem;
+  }
+  .wave i {
+    flex: 1;
+    height: calc(18% + var(--k) * 7%);
+    border-radius: 2px;
+    background: #10b981;
+  }
+  .notes {
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    background: #e9f0ed;
+  }
+  .notes div {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid #cbd9d3;
+  }
+  .notes div:last-child {
+    border: 0;
+  }
+  .notes dt {
+    color: #40545c;
+    font-size: 0.875rem;
+  }
+  .notes dd {
+    font-weight: 600;
+  }
+  .pic {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+  .pic :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pic i {
+    position: absolute;
+    border: 2px solid #34d399;
+    border-radius: 3px;
+  }
+  .pic .bad {
+    border: 3px solid #ff6b4a;
+  }
+  .rule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .rule span {
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.4rem;
+    background: #0a1d24;
+    color: #fff;
+    font-size: 0.9375rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .play :is(.a1, .a2, .a3, .a4, .a5) {
+      animation: show 0.45s both;
+    }
+    .play .a1 {
+      animation-delay: 0.4s;
+    }
+    .play .a2 {
+      animation-delay: 1.4s;
+    }
+    .play .a3 {
+      animation-delay: 2.7s;
+    }
+    .play .a4 {
+      animation-delay: 4s;
+    }
+    .play .a5 {
+      animation-delay: 5.2s;
+    }
+    .play .papers i {
+      animation: look 0.5s calc(1.5s + var(--n, 0) * 50ms) both;
+    }
+    .play .papers .hit {
+      animation: hit 0.5s 2.3s both;
+    }
+    .play .scan {
+      animation: scan 2s 0.3s both;
+    }
+    .play .bars i {
+      animation: grow 0.9s 2.8s both;
+    }
+    .play .wave i {
+      animation: talk 0.55s calc(var(--d) * -90ms) 14 alternate;
+    }
+    .play .shot :global(img) {
+      animation: pull 9s both;
+    }
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes look {
+    50% {
+      background: #6ee7b7;
+    }
+  }
+  @keyframes hit {
+    from {
+      background: #cfdcd7;
+      transform: scale(1);
+    }
+  }
+  @keyframes scan {
+    0% {
+      top: 0;
+      opacity: 1;
+    }
+    95% {
+      top: 100%;
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+  @keyframes grow {
+    from {
+      background-size: 0 100%;
+    }
+  }
+  @keyframes talk {
+    to {
+      transform: scaleY(0.35);
+    }
+  }
+  @keyframes pull {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @media (max-width: 560px) {
+    .win {
+      min-height: 0;
+    }
+    .split {
+      grid-template-columns: 1fr;
+    }
+    .flow ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

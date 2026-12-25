@@ -1,0 +1,220 @@
+---
+/**
+ * Each project explains itself: the problem, what it does, the result, and a small live demo.
+ * The cards slide over each other on scroll. Demo content is example data; facts come from
+ * src/content/projects.
+ */
+import ProjectDemo from "@/components/ProjectDemo.astro";
+import { getListedProjects, projectHref } from "@/lib/projects";
+import { site } from "@/config/site";
+import { stories } from "@/config/stories";
+interface Props {
+  headingLevel?: "h1" | "h2";
+  /** Home page: the first three projects and a link to the rest. */
+  short?: boolean;
+}
+const { headingLevel: Heading = "h2", short = false } = Astro.props;
+const Sub = Heading === "h1" ? "h2" : "h3";
+const projects = await getListedProjects();
+const allDemos = projects.every((p) => p.data.type === "demo");
+
+const cards = (short ? stories.slice(0, 3) : stories)
+  .map((s) => ({ ...s, project: projects.find((p) => p.id === s.id) }))
+  .filter((s) => s.project);
+---
+
+<section class="work" id="work">
+  <div class="container-page section">
+    <Heading class="display">Built by us</Heading>
+    <p class="lead">
+      {allDemos && "Working demos we designed and built ourselves. "}The small screens show how each one works, with example content.
+    </p>
+    <ol data-stack>
+      {
+        cards.map((s, i) => (
+          <li class:list={["story", s.look]} style={`--i:${i}`} data-story>
+            <div class="tell">
+              <p class="name">{s.project!.data.shortTitle ?? s.project!.data.title}</p>
+              <Sub>{s.title}</Sub>
+              <dl class="rows">
+                {s.rows.map(([k, v]) => (
+                  <div>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {s.id === "research-rag" && (
+                <dl class="stats">
+                  {site.results.items.map((r) => (
+                    <div>
+                      <dt data-count>{r.value}</dt>
+                      <dd>{r.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {s.link && projectHref(s.project!) && (
+                <a class="text-link" href={projectHref(s.project!)}>
+                  {s.link}
+                </a>
+              )}
+            </div>
+            <ProjectDemo id={s.id} onLight={s.look === "light"} />
+          </li>
+        ))
+      }
+    </ol>
+    {
+      short && (
+        <a class="btn btn-primary all" href="/work/">
+          See everything we have built
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import "@/scripts/live";
+  // Keyboard: a link inside a covered card scrolls its card back into view
+  document.querySelectorAll<HTMLElement>("[data-stack]").forEach((stack) =>
+    stack.addEventListener("focusin", (e) => {
+      const cards = [...stack.children] as HTMLElement[];
+      const n = cards.findIndex((c) => c.contains(e.target as Node));
+      if (n < 0 || getComputedStyle(cards[n]).position !== "sticky" || !(e.target as Element).matches(":focus-visible")) return;
+      const step = cards[0].offsetHeight + parseFloat(getComputedStyle(stack).rowGap || "0");
+      scrollTo({ top: stack.getBoundingClientRect().top + scrollY + n * step - 60 });
+    }),
+  );
+</script>
+
+<style>
+  .work {
+    background: var(--muted);
+  }
+  .lead {
+    max-width: 60ch;
+    margin-top: 1rem;
+  }
+  .all {
+    margin-top: 2rem;
+  }
+  ol {
+    display: grid;
+    grid-auto-rows: 1fr; /* same height, so a covered card never shows below the next one */
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .story {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 2.5rem 4vw;
+    align-items: start;
+    padding: clamp(1.5rem, 2.2vw, 2.5rem);
+    border-radius: 1rem;
+    background: #fff;
+    --soft: #40545c;
+    --line: #d5e0dc;
+  }
+  .green {
+    background: var(--accent);
+  }
+  .dark {
+    background: #0a1d24;
+  }
+  .green,
+  .dark {
+    color: #fff;
+    --ring: #fff;
+  }
+  .green {
+    --soft: #e3f3ec;
+    --line: #3b9a7d;
+  }
+  .dark {
+    --soft: #b6c6c3;
+    --line: #29424a;
+  }
+  .name {
+    color: var(--soft);
+    font-weight: 600;
+  }
+  h2:not(.display),
+  h3 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.75rem, 2.7vw, 3.125rem);
+    line-height: 1.08;
+  }
+  .rows {
+    margin-top: 1.5rem;
+  }
+  .rows > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.25rem 1.25rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--line);
+    font-size: clamp(1.0625rem, 1.1vw, 1.25rem);
+    line-height: 1.5;
+  }
+  .rows dd {
+    text-wrap: pretty;
+  }
+  .rows dt {
+    font-weight: 600;
+  }
+  .rows dd,
+  .stats dd {
+    color: var(--soft);
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .stats dt {
+    min-width: 5.5ch;
+    font-size: clamp(2.5rem, 3.6vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .stats dd {
+    max-width: 21ch;
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .text-link {
+    margin-top: 0.5rem;
+  }
+
+  /* Cards slide over each other when the window is tall enough to show a whole card */
+  @media (min-width: 1101px) and (min-height: 700px) {
+    .story {
+      position: sticky;
+      top: calc(1.5rem + var(--i) * 0.75rem);
+      box-shadow: 0 -10px 30px rgb(5 15 20 / 0.12);
+    }
+  }
+  @media (max-width: 1100px) {
+    ol {
+      grid-auto-rows: auto;
+    }
+    .story {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .rows > div:nth-child(3) {
+      display: none;
+    }
+    .rows > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+/** Ending for inner pages: the belt scene and one button. The full form is on the home and contact pages. */
+import ScenePicture from "../ScenePicture.astro";
+import evening from "@/assets/scenes/evening.png";
+import { bookingHref, callCta, site, whatsappUrl } from "@/config/site";
+interface Props {
+  /** Service key, preselected in the contact form. */
+  topic?: string;
+}
+const { topic } = Astro.props;
+const href = topic ? `/contact/?topic=${topic}#contact-form` : bookingHref();
+---
+
+<section class="closing">
+  <ScenePicture src={evening} alt="" />
+  <div class="container-page">
+    <h2 class="display">Tell us what slows you down</h2>
+    <p class="lead">A free 15-minute call. We reply {site.contact.replyTime}.</p>
+    <p class="cta">
+      <a class="btn btn-bright" href={href} data-track="closing_call">{callCta}</a>
+      <a class="text-link" href={whatsappUrl()} target="_blank" rel="noopener" data-track="closing_whatsapp">WhatsApp us</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    min-height: 31vw;
+    overflow: hidden;
+    background: #061417;
+    color: #fff;
+    --ring: #34d399;
+  }
+  .closing > :global(picture img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 56%;
+  }
+  .container-page {
+    position: relative;
+    padding-block: clamp(2.75rem, 3.6vw, 4.5rem);
+  }
+  .display {
+    max-width: 14ch;
+  }
+  .lead {
+    margin-block: 0.75rem 1.1rem;
+    color: #dbe7e5;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.6rem;
+  }
+  /* Smaller screens: text first, then the picture */
+  @media (max-width: 1200px) {
+    .closing {
+      min-height: 0;
+    }
+    .closing > :global(picture) {
+      display: block;
+    }
+    .closing {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .closing > :global(picture img) {
+      position: static;
+      height: auto;
+      aspect-ratio: 16 / 8;
+      object-position: 60% 100%;
+    }
+    .container-page {
+      padding-block: 3.5rem 2rem;
+    }
+  }
+</style>

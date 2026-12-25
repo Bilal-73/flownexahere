@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <circle cx="50" cy="50" r="50" fill="#000000" />
-  <circle cx="50" cy="50" r="42" fill="#FFFFFF" />
-  <path d="M 12 50 C 12 28 40 22 66 36" stroke="#000000" stroke-width="8.5" stroke-linecap="round" fill="none" />
-  <path d="M 12 50 C 12 72 40 78 66 64" stroke="#000000" stroke-width="8.5" stroke-linecap="round" fill="none" />
-  <path d="M 12 50 H 52" stroke="#000000" stroke-width="8.5" stroke-linecap="round" />
-  <circle cx="66" cy="50" r="15" fill="#FFFFFF" stroke="#000000" stroke-width="8" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 92.0 92.0" width="92.0" height="92.0" role="img" aria-label="Flow Nexa"><title>Flow Nexa</title><path fill="#10B981" d="M28 4H72C85.25 4 96 14.75 96 28V72C96 85.25 85.25 96 72 96H28C14.75 96 4 85.25 4 72V28C4 14.75 14.75 4 28 4Z"/><path fill="#050F14" d="M56 32H51Q47.69 32 45.34 34.34Q43 36.69 43 40V44H58Q66.28 44 72.14 49.86Q78 55.72 78 64V80H66V64Q66 60.69 63.66 58.34Q61.31 56 58 56H43V80H31V56H22V44H31V40Q31 31.72 36.86 25.86Q42.72 20 51 20H56Z"/></svg>

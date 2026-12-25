@@ -1,5 +1,7 @@
 ---
 title: "ResearchRAG: Cited Answers from Research Papers"
+shortTitle: "ResearchRAG"
+brief: "Ask 50 research papers a question. Every answer cites the exact section, and questions the papers cannot answer are declined."
 summary: "An agentic RAG assistant over arXiv papers. Every answer cites the exact paper section, tables and figures are searchable, and questions the papers can't answer are refused, not guessed."
 tag: "Agentic RAG"
 services: [rag-chatbot, ai-agent]

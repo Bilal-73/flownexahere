@@ -1,41 +1,31 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Hero from "@/components/sections/Hero.astro";
-import FeaturedWork from "@/components/sections/FeaturedWork.astro";
-import ProductsSection from "@/components/sections/ProductsSection.astro";
-import ServiceCards from "@/components/sections/ServiceCards.astro";
-import ContactSection from "@/components/sections/ContactSection.astro";
-import Icon from "@/components/Icon.astro";
+import Opening from "@/components/sections/Opening.astro";
+import Tools from "@/components/sections/Tools.astro";
+import Uses from "@/components/sections/Uses.astro";
+import Steps from "@/components/sections/Steps.astro";
+import Engineers from "@/components/sections/Engineers.astro";
+import ServiceRoom from "@/components/sections/ServiceRoom.astro";
+import WorkList from "@/components/sections/WorkList.astro";
+import Questions from "@/components/sections/Questions.astro";
+import ContactScene from "@/components/sections/ContactScene.astro";
 import { site } from "@/config/site";
 import { organizationLd, professionalServiceLd } from "@/lib/schema";
-
-// Home is deliberately short: offer → AI work → our products → packages → contact.
-// Process, FAQ and the full founder story live on /services and /about.
 ---
 
 <BaseLayout
-  title={`${site.name}: AI chatbots & automation agency`}
-  description="FlowNexa builds chatbots that answer your customers and automations that move your data between tools, for small businesses and founders. Fixed price, ready in 1–2 weeks, code you own."
+  title={`${site.name}: ${site.tagline}`}
+  description={site.description}
   jsonLd={[organizationLd(), professionalServiceLd()]}
+  photoTop
 >
-  <Hero />
-  <FeaturedWork />
-  <ProductsSection />
-
-  <section class="border-t border-border py-16 md:py-24" aria-labelledby="packages-heading">
-    <div class="container-page">
-      <div class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-2xl">
-          <h2 id="packages-heading" class="text-3xl md:text-4xl">Pick a package. Know the price up front.</h2>
-          <p class="mt-3 text-muted-foreground">Fixed scope, a written quote before we start, and everything handed over at the end.</p>
-        </div>
-        <a href="/services/" class="inline-flex shrink-0 items-center gap-1.5 font-semibold hover:text-accent">
-          How we work &amp; FAQ <Icon name="arrow-right" class="h-4 w-4" />
-        </a>
-      </div>
-      <ServiceCards />
-    </div>
-  </section>
-
-  <ContactSection />
+  <Opening />
+  <ServiceRoom />
+  <Uses />
+  <WorkList short />
+  <Steps />
+  <Engineers />
+  <Tools />
+  <Questions limit={4} />
+  <ContactScene />
 </BaseLayout>
