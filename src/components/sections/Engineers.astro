@@ -7,10 +7,13 @@ interface Props {
   headingLevel?: "h1" | "h2";
   title?: string;
   text?: string[];
+  /** Title above the photos (About page). */
+  teamTitle?: string;
 }
 const {
   headingLevel: Heading = "h2",
   title = "You work with the engineers who build it",
+  teamTitle,
   text = ["No account managers in between. We test what we build, and you own the code."],
 } = Astro.props;
 
@@ -21,6 +24,8 @@ const team = site.team.map((m) => ({ ...m, image: photoOf(m.photo) }));
 ---
 
 <section class="team" id="team">
+  <div class="people">
+  {teamTitle && <h2>{teamTitle}</h2>}
   <ul class="faces">
     {
       team.map((m) => (
@@ -37,11 +42,13 @@ const team = site.team.map((m) => ({ ...m, image: photoOf(m.photo) }));
             />
           )}
           <strong>{m.name}</strong>
+          <span>{m.title}</span>
           {m.role}
         </li>
       ))
     }
   </ul>
+  </div>
   <div class="say">
     <Heading class="display">{title}</Heading>
     {text.map((t) => <p class="lead">{t}</p>)}
@@ -65,9 +72,19 @@ const team = site.team.map((m) => ({ ...m, image: photoOf(m.photo) }));
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: clamp(1rem, 1.6vw, 2rem);
+    color: var(--inverse-muted);
+  }
+  .people {
     align-self: center;
     padding: clamp(3rem, 4.5vw, 5rem) 0 clamp(3rem, 4.5vw, 5rem) var(--gutter);
-    color: var(--inverse-muted);
+  }
+  h2:not(.display) {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.5rem, 2vw, 2.25rem);
+  }
+  .faces span {
+    display: block;
+    color: var(--inverse-foreground);
   }
   .faces :global(img) {
     width: 100%;
@@ -125,7 +142,7 @@ const team = site.team.map((m) => ({ ...m, image: photoOf(m.photo) }));
     .team {
       grid-template-columns: 1fr;
     }
-    .faces {
+    .people {
       padding: 3rem var(--gutter) 0;
     }
     .say {

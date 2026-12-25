@@ -118,8 +118,8 @@ export const site = {
 
   /** Team. `photo` is a file name in src/assets/team, or null until there is one. */
   team: [
-    { name: "Bilal Imran", role: "Founder and AI Engineer", photo: "bilal-imran" },
-    { name: "Abdullah Khan", role: "AI Engineer", photo: "abdullah-khan" },
+    { name: "Bilal Imran", title: "CEO", role: "AI Engineer", photo: "bilal-imran" },
+    { name: "Abdullah Khan", title: "COO", role: "AI Engineer", photo: "abdullah-khan" },
   ],
 
   /** CricNexa is off the site for now (see src/pages/_cricnexa.astro). */
