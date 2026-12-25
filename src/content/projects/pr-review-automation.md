@@ -1,5 +1,7 @@
 ---
 title: "AI PR Reviewer & Auto-Fixer"
+shortTitle: "AI PR Reviewer"
+brief: "Reviews every code change file by file, sends the team a summary, and prepares fixes for a person to approve."
 summary: "Every new pull request is reviewed file by file and scored, reviewers get a Teams summary, and an AI fix loop repairs the blocking issues, then opens a fix PR back into the developer's branch."
 tag: "AI code review automation"
 services: [workflow-automation, ai-agent]
@@ -7,7 +9,7 @@ tech: [n8n, Azure OpenAI, Azure DevOps, Microsoft Teams, Microsoft Graph]
 type: demo
 status: demo
 featured: true
-order: 60
+order: 20
 cover: ../../assets/projects/pr-review-automation/workflow.png
 coverAlt: "n8n workflow with three branches: Teams alerts to reviewers, AI review and summary, and the AI auto-fix branch that creates a branch and pull request"
 gallery:

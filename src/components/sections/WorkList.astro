@@ -1,0 +1,719 @@
+---
+/**
+ * Each project explains itself: the problem, what it does, the result, and a small live demo.
+ * The cards slide over each other on scroll. Demo content is example data; facts come from
+ * src/content/projects.
+ */
+import { Image } from "astro:assets";
+import boxes from "@/assets/scenes/vision-check.jpg";
+import { getListedProjects, projectHref } from "@/lib/projects";
+import { site } from "@/config/site";
+interface Props {
+  headingLevel?: "h1" | "h2";
+}
+const { headingLevel: Heading = "h2" } = Astro.props;
+const Sub = Heading === "h1" ? "h2" : "h3";
+const projects = await getListedProjects();
+const allDemos = projects.every((p) => p.data.type === "demo");
+
+const stories = [
+  {
+    id: "research-rag",
+    look: "green",
+    title: "Answers that show their source",
+    rows: [
+      ["The problem", "Chatbots often invent answers. Researchers need to see exactly where a claim comes from."],
+      ["What it does", "Searches 50 research papers, answers in plain words and names the exact section. If the papers do not say, it tells you."],
+    ],
+    link: "Watch it work",
+  },
+  {
+    id: "pr-review-automation",
+    look: "dark",
+    title: "A code reviewer that never waits",
+    rows: [
+      ["The problem", "Reviewers hear about code changes late, then find the same mistakes again and again."],
+      ["What it does", "Reads every changed file, scores it out of 10, sends the team a summary and prepares the fixes."],
+      ["Who decides", "A person reviews and approves every fix."],
+    ],
+    link: "See how it works",
+  },
+  {
+    id: "resume-screener",
+    look: "light",
+    title: "Resumes sorted before you open them",
+    rows: [
+      ["The problem", "Someone opens every resume, decides which role it fits and copies out the contact details."],
+      ["What it does", "Reads PDF, Word and text files, predicts the job category and pulls out the email and phone number."],
+      ["Useful for", "Any team that receives a lot of applications."],
+    ],
+    link: "See how it works",
+  },
+  {
+    id: "meditranscribe",
+    look: "dark",
+    title: "The visit writes its own notes",
+    rows: [
+      ["The problem", "Writing notes takes a doctor’s attention away from the patient."],
+      ["What it does", "Turns the conversation into text as it happens, then into structured notes for the health record."],
+      ["Useful for", "Clinics that type up every visit."],
+    ],
+    link: "",
+  },
+  {
+    id: "neurosymbolic-vqa",
+    look: "light",
+    title: "Ask a picture a question",
+    rows: [
+      ["The problem", "Image recognition can name what is in a photo, but it cannot reason about it."],
+      ["What it does", "Finds the objects first, then applies clear rules to work out the answer."],
+      ["Useful for", "Checking photos of products or shelves against your own rules."],
+    ],
+    link: "",
+  },
+]
+  .map((s) => ({ ...s, project: projects.find((p) => p.id === s.id) }))
+  .filter((s) => s.project);
+---
+
+<section class="work" id="work">
+  <div class="container-page section">
+    <Heading class="display">See what we have built</Heading>
+    <p class="lead">
+      {allDemos && "Demo projects we designed and built ourselves. "}The small screens show how each one works, with example content.
+    </p>
+    <ol data-stack>
+      {
+        stories.map((s, i) => (
+          <li class:list={["story", s.look]} style={`--i:${i}`} data-story>
+            <div class="tell">
+              <p class="name">{s.project!.data.shortTitle ?? s.project!.data.title}</p>
+              <Sub>{s.title}</Sub>
+              <dl class="rows">
+                {s.rows.map(([k, v]) => (
+                  <div>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {s.id === "research-rag" && (
+                <dl class="stats">
+                  {site.results.items.map((r) => (
+                    <div>
+                      <dt data-count>{r.value}</dt>
+                      <dd>{r.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {s.link && projectHref(s.project!) && (
+                <a class="text-link" href={projectHref(s.project!)}>
+                  {s.link}
+                </a>
+              )}
+            </div>
+            <div class="demo" aria-hidden="true">
+              {s.id === "research-rag" && (
+                <div class="win">
+                  <p class="q a1">Which method scored best in Table 3?</p>
+                  <div class="papers a2">
+                    {Array.from({ length: 20 }, (_, n) => (
+                      <i class={n === 13 ? "hit" : undefined} style={`--n:${n}`} />
+                    ))}
+                  </div>
+                  <p class="r a3">
+                    The second method, by a clear margin.
+                    <b>Paper 14, Results, Table 3</b>
+                  </p>
+                  <p class="q a4">Who won the match last night?</p>
+                  <p class="r no a5">The papers do not answer this.</p>
+                </div>
+              )}
+              {s.id === "pr-review-automation" && (
+                <div class="flow">
+                  <div class="shot">
+                    <Image src={s.project!.data.cover!} alt="" widths={[640, 960, s.project!.data.cover!.width]} sizes="(min-width: 901px) 55vw, 90vw" />
+                  </div>
+                  <ul>
+                    <li class="a1">Code change opened</li>
+                    <li class="a2">Every file reviewed</li>
+                    <li class="a3">Summary sent to the team</li>
+                    <li class="a4">Fixes ready to approve</li>
+                  </ul>
+                </div>
+              )}
+              {s.id === "resume-screener" && (
+                <div class="win split">
+                  <div class="sheet">
+                    <i class="scan" />
+                    <b>Ava Example</b>
+                    <s style="width:80%" />
+                    <s style="width:60%" />
+                    <em class="a2">ava@example.com</em>
+                    <em class="a2">+00 000 000 000</em>
+                    <s />
+                    <s style="width:90%" />
+                    <s style="width:70%" />
+                    <s style="width:85%" />
+                  </div>
+                  <div>
+                    <p class="cap a3">Best match</p>
+                    <ul class="bars">
+                      {[["Data science", 92], ["Engineering", 48], ["Marketing", 16]].map(([n, w]) => (
+                        <li class="a3">
+                          {n}
+                          <i style={`--w:${w}%`} />
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="cap a4">Contact details</p>
+                    <p class="a4">ava@example.com</p>
+                    <p class="a4">+00 000 000 000</p>
+                  </div>
+                </div>
+              )}
+              {s.id === "meditranscribe" && (
+                <div class="win split">
+                  <div>
+                    <div class="wave">
+                      {Array.from({ length: 22 }, (_, n) => (
+                        <i style={`--k:${(n * 7) % 11};--d:${(n * 5) % 9}`} />
+                      ))}
+                    </div>
+                    <p class="q a1">What brings you in today?</p>
+                    <p class="r a2">I have had a cough for five days.</p>
+                    <p class="q a3">Any medicine so far?</p>
+                    <p class="r a4">No, nothing yet.</p>
+                  </div>
+                  <dl class="notes">
+                    <div class="a2">
+                      <dt>Reason for visit</dt>
+                      <dd>Cough</dd>
+                    </div>
+                    <div class="a3">
+                      <dt>How long</dt>
+                      <dd>5 days</dd>
+                    </div>
+                    <div class="a4">
+                      <dt>Medicine</dt>
+                      <dd>None</dd>
+                    </div>
+                    <div class="a5">
+                      <dt>Status</dt>
+                      <dd>Ready for the doctor to check</dd>
+                    </div>
+                  </dl>
+                </div>
+              )}
+              {s.id === "neurosymbolic-vqa" && (
+                <div class="win">
+                  <p class="q a1">Can every box be shipped?</p>
+                  <div class="pic">
+                    <Image src={boxes} alt="" widths={[640, 1200]} sizes="(min-width: 901px) 50vw, 90vw" />
+                    {[[0, 5, 8.8, 25], [6.7, 11, 16, 26], [21, 17, 16.4, 27], [37, 23.5, 17, 29], [54.8, 31, 17.7, 28], [76.6, 39, 18.8, 34]].map(([l, t, w, h]) => (
+                      <i class="a2" style={`left:${l}%;top:${t}%;width:${w}%;height:${h}%`} />
+                    ))}
+                    <i class="bad a3" style="left:58%;top:54%;width:21%;height:41%" />
+                  </div>
+                  <p class="rule a4">
+                    <span>Found: 7 boxes</span>
+                    <span>Rule: damaged boxes stay here</span>
+                  </p>
+                  <p class="r a5">No. 6 can go, 1 is damaged.</p>
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm) {
+    // Play a demo while its card is on screen, and replay it every few seconds
+    const timers = new Map<Element, number>();
+    const play = (el: Element) => {
+      el.classList.remove("play");
+      void (el as HTMLElement).offsetWidth;
+      el.classList.add("play");
+    };
+    const demos = new IntersectionObserver(
+      (list) =>
+        list.forEach(({ target, isIntersecting }) => {
+          clearInterval(timers.get(target));
+          if (!isIntersecting) return;
+          play(target);
+          timers.set(target, window.setInterval(() => play(target), 10000));
+        }),
+      { threshold: 0.35 },
+    );
+    document.querySelectorAll("[data-story]").forEach((s) => demos.observe(s));
+
+    // Numbers count up once. The real value is always in the page.
+    const watch = new IntersectionObserver(
+      (list) =>
+        list.forEach((e) => {
+          if (!e.isIntersecting) return;
+          watch.unobserve(e.target);
+          const text = e.target.textContent ?? "";
+          const end = parseInt(text, 10);
+          const rest = text.slice(String(end).length);
+          const start = performance.now();
+          const tick = (t: number) => {
+            const k = Math.min(1, (t - start) / 1300);
+            e.target.textContent = k < 1 ? `${Math.round(end * (1 - (1 - k) ** 3))}${rest}` : text;
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }),
+      { threshold: 0.8 },
+    );
+    document.querySelectorAll("[data-count]").forEach((n) => watch.observe(n));
+  }
+  // Keyboard: a link inside a covered card scrolls its card back into view
+  document.querySelectorAll<HTMLElement>("[data-stack]").forEach((stack) =>
+    stack.addEventListener("focusin", (e) => {
+      const cards = [...stack.children] as HTMLElement[];
+      const n = cards.findIndex((c) => c.contains(e.target as Node));
+      if (n < 0 || getComputedStyle(cards[n]).position !== "sticky" || !(e.target as Element).matches(":focus-visible")) return;
+      const step = cards[0].offsetHeight + parseFloat(getComputedStyle(stack).rowGap || "0");
+      scrollTo({ top: stack.getBoundingClientRect().top + scrollY + n * step - 60 });
+    }),
+  );
+</script>
+
+<style>
+  .work {
+    background: var(--muted);
+  }
+  .lead {
+    max-width: 60ch;
+    margin-top: 1rem;
+  }
+  ol {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .story {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 2.5rem 4vw;
+    padding: clamp(1.5rem, 3vw, 3.5rem);
+    border-radius: 1rem;
+    background: #fff;
+    --soft: #40545c;
+    --line: #d5e0dc;
+  }
+  .green {
+    background: var(--accent);
+  }
+  .dark {
+    background: #0a1d24;
+  }
+  .green,
+  .dark {
+    color: #fff;
+    --ring: #fff;
+  }
+  .green {
+    --soft: #e3f3ec;
+    --line: #3b9a7d;
+  }
+  .dark {
+    --soft: #b6c6c3;
+    --line: #29424a;
+  }
+  .tell {
+    align-self: center;
+  }
+  .name {
+    color: var(--soft);
+    font-weight: 600;
+  }
+  h2:not(.display),
+  h3 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.75rem, 2.7vw, 3.125rem);
+    line-height: 1.08;
+  }
+  .rows {
+    margin-top: 1.5rem;
+  }
+  .rows > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.25rem 1.25rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--line);
+    line-height: 1.5;
+  }
+  .rows dt {
+    font-weight: 600;
+  }
+  .rows dd,
+  .stats dd {
+    color: var(--soft);
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .stats dt {
+    min-width: 5.5ch;
+    font-size: clamp(2.5rem, 3.6vw, 4.25rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .stats dd {
+    max-width: 21ch;
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .text-link {
+    margin-top: 0.5rem;
+  }
+
+  /* ---- demos ---- */
+  .demo {
+    display: grid;
+    align-items: center;
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .win {
+    display: grid;
+    align-content: center;
+    gap: 0.85rem;
+    min-height: 26rem;
+    padding: clamp(1.1rem, 2vw, 2.25rem);
+    border-radius: 0.75rem;
+    background: #fff;
+    color: var(--foreground);
+  }
+  .light .win {
+    background: #e9f0ed;
+  }
+  .split {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  .q,
+  .r {
+    width: fit-content;
+    max-width: 90%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.75rem;
+  }
+  .q {
+    background: #e9f0ed;
+  }
+  .light .q {
+    background: #fff;
+  }
+  .r {
+    justify-self: end;
+    margin-left: auto;
+    background: var(--accent);
+    color: #fff;
+  }
+  .r b {
+    display: block;
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid #5fb59b;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .r.no {
+    background: #0a1d24;
+  }
+  .split :is(.q, .r) {
+    margin-top: 0.6rem;
+    font-size: 0.9375rem;
+  }
+  .papers {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 2.5rem));
+    gap: 0.5rem;
+  }
+  .papers i {
+    aspect-ratio: 3 / 4;
+    border-radius: 2px;
+    background: #cfdcd7;
+  }
+  .papers .hit {
+    background: #10b981;
+    transform: scale(1.25);
+  }
+  .shot {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #171717;
+  }
+  .shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1488 / 625; /* leaves out the editor buttons at the bottom */
+    object-fit: cover;
+    object-position: top;
+  }
+  .flow ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+  .flow li {
+    padding: 0.8rem 0.9rem;
+    border-top: 4px solid #10b981;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: #12323b;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .sheet {
+    position: relative;
+    display: grid;
+    gap: 0.7rem;
+    overflow: hidden;
+    padding: 1.4rem 1.2rem;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgb(5 15 20 / 0.13);
+  }
+  .sheet s {
+    height: 0.45rem;
+    border-radius: 2px;
+    background: #d7e1dd;
+  }
+  .sheet em {
+    width: fit-content;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    background: #a7f3d0;
+    font-size: 0.875rem;
+    font-style: normal;
+  }
+  .scan {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: #10b981;
+    opacity: 0;
+  }
+  .cap {
+    margin-block: 0.75rem 0.35rem;
+    font-weight: 600;
+  }
+  .bars li {
+    margin-bottom: 0.7rem;
+    font-size: 0.9375rem;
+  }
+  .bars i {
+    display: block;
+    height: 0.7rem;
+    margin-top: 0.25rem;
+    border-radius: 3px;
+    background: linear-gradient(#9fb5ae, #9fb5ae) no-repeat 0 0 / var(--w) 100%;
+  }
+  .bars li:first-child i {
+    background-image: linear-gradient(#047857, #047857);
+  }
+  .wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 2.75rem;
+  }
+  .wave i {
+    flex: 1;
+    height: calc(18% + var(--k) * 7%);
+    border-radius: 2px;
+    background: #10b981;
+  }
+  .notes {
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    background: #e9f0ed;
+  }
+  .notes div {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid #cbd9d3;
+  }
+  .notes div:last-child {
+    border: 0;
+  }
+  .notes dt {
+    color: #40545c;
+    font-size: 0.875rem;
+  }
+  .notes dd {
+    font-weight: 600;
+  }
+  .pic {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+  .pic :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pic i {
+    position: absolute;
+    border: 2px solid #34d399;
+    border-radius: 3px;
+  }
+  .pic .bad {
+    border: 3px solid #ff6b4a;
+  }
+  .rule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .rule span {
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.4rem;
+    background: #0a1d24;
+    color: #fff;
+    font-size: 0.9375rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .play :is(.a1, .a2, .a3, .a4, .a5) {
+      animation: show 0.45s both;
+    }
+    .play .a1 {
+      animation-delay: 0.4s;
+    }
+    .play .a2 {
+      animation-delay: 1.4s;
+    }
+    .play .a3 {
+      animation-delay: 2.7s;
+    }
+    .play .a4 {
+      animation-delay: 4s;
+    }
+    .play .a5 {
+      animation-delay: 5.2s;
+    }
+    .play .papers i {
+      animation: look 0.5s calc(1.5s + var(--n, 0) * 50ms) both;
+    }
+    .play .papers .hit {
+      animation: hit 0.5s 2.3s both;
+    }
+    .play .scan {
+      animation: scan 2s 0.3s both;
+    }
+    .play .bars i {
+      animation: grow 0.9s 2.8s both;
+    }
+    .play .wave i {
+      animation: talk 0.55s calc(var(--d) * -90ms) 14 alternate;
+    }
+    .play .shot :global(img) {
+      animation: pull 9s both;
+    }
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes look {
+    50% {
+      background: #6ee7b7;
+    }
+  }
+  @keyframes hit {
+    from {
+      background: #cfdcd7;
+      transform: scale(1);
+    }
+  }
+  @keyframes scan {
+    0% {
+      top: 0;
+      opacity: 1;
+    }
+    95% {
+      top: 100%;
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+  @keyframes grow {
+    from {
+      background-size: 0 100%;
+    }
+  }
+  @keyframes talk {
+    to {
+      transform: scaleY(0.35);
+    }
+  }
+  @keyframes pull {
+    from {
+      transform: scale(1.7);
+      transform-origin: 0 20%;
+    }
+    to {
+      transform: scale(1);
+      transform-origin: 0 20%;
+    }
+  }
+
+  /* Cards slide over each other when the window is tall enough to show a whole card */
+  @media (min-width: 1101px) and (min-height: 700px) {
+    .story {
+      position: sticky;
+      top: calc(1.5rem + var(--i) * 0.75rem);
+      min-height: min(82svh, 46rem);
+      box-shadow: 0 -10px 30px rgb(5 15 20 / 0.12);
+    }
+  }
+  @media (max-width: 1100px) {
+    .story {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .rows > div:nth-child(3) {
+      display: none;
+    }
+    .rows > div {
+      grid-template-columns: 1fr;
+    }
+    .win {
+      min-height: 0;
+    }
+    .split {
+      grid-template-columns: 1fr;
+    }
+    .flow ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

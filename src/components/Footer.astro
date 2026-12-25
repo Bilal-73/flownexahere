@@ -1,25 +1,22 @@
 ---
-import Logo from "./Logo.astro";
-import Icon from "./Icon.astro";
+import logo from "@/assets/brand/flow-nexa-horizontal-dark-bg.svg?url";
 import ObfuscatedEmail from "./ObfuscatedEmail.astro";
+import { services } from "@/config/services";
 import { site, whatsappUrl } from "@/config/site";
+import { getListedProjects, projectHref } from "@/lib/projects";
 import { visibleSocials } from "@/lib/links";
 
 const socials = visibleSocials();
-const year = new Date().getFullYear();
-
+const work = (await getListedProjects())
+  .map((p) => ({ label: p.data.shortTitle ?? p.data.title, href: projectHref(p) }))
+  .filter((l) => l.href);
 const columns = [
-  {
-    title: "Work",
-    links: [
-      { label: "All projects", href: "/work/" },
-      { label: "Services & pricing", href: "/services/" },
-      { label: "CricNexa", href: "/cricnexa/" },
-    ],
-  },
+  { title: "Services", links: services.map((s) => ({ label: s.name, href: s.href })) },
+  { title: "Work", links: [...work, { label: "All work", href: "/work/" }] },
   {
     title: "Company",
     links: [
+      { label: "Pricing", href: "/pricing/" },
       { label: "About", href: "/about/" },
       { label: "Contact", href: "/contact/" },
       { label: "Privacy", href: "/privacy/" },
@@ -28,82 +25,112 @@ const columns = [
 ];
 ---
 
-<footer class="bg-inverse text-inverse-foreground">
-  <div class="container-page grid gap-12 py-14 md:grid-cols-12">
-    <div class="md:col-span-5">
-      <a href="/" class="inline-flex items-center gap-2.5 font-display text-xl font-semibold">
-        <Logo class="h-9 w-9 rounded-full ring-1 ring-white/30" />
-        {site.name}
-      </a>
-      <p class="mt-4 max-w-sm text-sm leading-relaxed text-inverse-muted">
-        An AI engineering agency building chatbots, automations and custom software that run
-        reliably in production. Based in {site.location.country}, working with clients worldwide.
+<footer>
+  <div class="container-page grid-foot">
+    <div class="who">
+      <a href="/" aria-label={`${site.name} home`}><img src={logo} alt="" width="212" height="36" /></a>
+      <p>An AI engineering agency based in {site.location.country}, working with clients worldwide.</p>
+      <p>
+        <a href={whatsappUrl()} target="_blank" rel="noopener" data-track="footer_whatsapp">WhatsApp {site.contact.whatsappDisplay}</a>
+        <ObfuscatedEmail track="footer_email" />
       </p>
-      <ul class="mt-6 space-y-3 text-sm">
-        <li>
-          <ObfuscatedEmail class="inline-flex items-center gap-2 text-inverse-foreground hover:text-inverse-accent" track="footer_email">
-            <Icon slot="icon" name="mail" class="h-4 w-4" />
-          </ObfuscatedEmail>
-        </li>
-        <li>
-          <a
-            href={whatsappUrl()}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-2 hover:text-inverse-accent"
-            data-track="footer_whatsapp"
-          >
-            <Icon name="whatsapp" class="h-4 w-4" /> WhatsApp {site.contact.whatsappDisplay}
-          </a>
-        </li>
-      </ul>
+      {
+        socials.length > 0 && (
+          <p>
+            {socials.map((s) =>
+              s.todo ? (
+                <span title={`Set the ${s.label} address in src/config/site.ts`}>
+                  {s.label} <b class="todo">TODO</b>
+                </span>
+              ) : (
+                <a href={s.href} target="_blank" rel="noopener me">
+                  {s.label}
+                </a>
+              ),
+            )}
+          </p>
+        )
+      }
     </div>
-
     {
       columns.map((col) => (
-        <div class="md:col-span-2">
-          <h2 class="text-sm font-semibold text-inverse-muted">{col.title}</h2>
-          <ul class="mt-4 space-y-3 text-sm">
+        <div>
+          <h2>{col.title}</h2>
+          <ul>
             {col.links.map((l) => (
               <li>
-                <a href={l.href} class="hover:text-inverse-accent">
-                  {l.label}
-                </a>
+                <a href={l.href}>{l.label}</a>
               </li>
             ))}
           </ul>
         </div>
       ))
     }
-
-    <div class="md:col-span-3">
-      <h2 class="text-sm font-semibold text-inverse-muted">Follow</h2>
-      {
-        socials.length > 0 ? (
-          <ul class="mt-4 space-y-3 text-sm">
-            {socials.map((s) => (
-              <li>
-                {s.todo ? (
-                  <span class="inline-flex items-center gap-2 text-inverse-muted" title={`Set ${s.label} URL in src/config/site.ts`}>
-                    <Icon name={s.icon} class="h-4 w-4" /> {s.label}
-                    <span class="rounded bg-yellow-300 px-1.5 text-[10px] font-bold text-black">TODO</span>
-                  </span>
-                ) : (
-                  <a href={s.href} target="_blank" rel="noopener me" class="inline-flex items-center gap-2 hover:text-inverse-accent">
-                    <Icon name={s.icon} class="h-4 w-4" /> {s.label}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="mt-4 text-sm text-inverse-muted">Message us on WhatsApp or email; we reply {site.contact.replyTime}.</p>
-        )
-      }
-    </div>
   </div>
-  <div class="container-page flex flex-col gap-2 border-t border-white/15 py-6 text-xs text-inverse-muted sm:flex-row sm:justify-between">
-    <p>© {year} {site.legalName}. All rights reserved.</p>
-    <p>Built with Astro. Hosted on Netlify. No tracking cookies by default.</p>
-  </div>
+  <p class="container-page small">© {new Date().getFullYear()} {site.legalName}</p>
 </footer>
+
+<style>
+  footer {
+    background: var(--inverse);
+    color: var(--inverse-muted);
+    font-size: 0.9375rem;
+  }
+  .grid-foot {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem 5vw;
+    padding-block: 4rem 2.5rem;
+  }
+  .who img {
+    width: 10rem;
+    height: auto;
+  }
+  .who p {
+    max-width: 32ch;
+    margin-top: 1.25rem;
+  }
+  .who p:not(:first-of-type) :global(a),
+  .who span {
+    display: block;
+    padding-block: 0.3rem;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    margin-bottom: 0.75rem;
+    color: var(--inverse-foreground);
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+  li a {
+    display: block;
+    padding-block: 0.4rem;
+  }
+  footer :global(a:hover) {
+    color: var(--inverse-foreground);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  footer :global(:focus-visible) {
+    outline-color: var(--inverse-accent);
+  }
+  .small {
+    padding-bottom: 2.5rem;
+    font-size: 0.9375rem;
+  }
+  .todo {
+    padding-inline: 0.3rem;
+    background: #fde047;
+    color: #000;
+    font-size: 0.7rem;
+  }
+  @media (max-width: 900px) {
+    .grid-foot {
+      grid-template-columns: 1fr 1fr;
+      padding-top: 4rem;
+    }
+    .who {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

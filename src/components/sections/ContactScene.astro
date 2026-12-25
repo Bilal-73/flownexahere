@@ -1,0 +1,93 @@
+---
+import ContactForm from "../ContactForm.astro";
+import ObfuscatedEmail from "../ObfuscatedEmail.astro";
+import ScenePicture from "../ScenePicture.astro";
+import evening from "@/assets/scenes/evening.png";
+import { site, whatsappUrl } from "@/config/site";
+interface Props {
+  headingLevel?: "h1" | "h2";
+}
+const { headingLevel: Heading = "h2" } = Astro.props;
+---
+
+<section class:list={["contact", { first: Heading === "h1" }]} id="contact">
+  <ScenePicture src={evening} alt="" eager={Heading === "h1"} />
+  <div class="container-page cols">
+    <div>
+      <Heading class="display">Tell us what slows you down</Heading>
+      <p class="lead">A few lines are enough. We reply {site.contact.replyTime}.</p>
+      <p class="direct">
+        <a href={whatsappUrl()} target="_blank" rel="noopener" data-track="contact_whatsapp">WhatsApp</a>
+        <ObfuscatedEmail track="contact_email" />
+      </p>
+    </div>
+    <div class="form" id="contact-form"><ContactForm /></div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    background: #061417;
+    color: #fff;
+  }
+  .contact > :global(picture img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 20% 100%;
+  }
+  .cols {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr minmax(24rem, 30rem);
+    align-items: start;
+    gap: 5vw;
+    padding-block: clamp(3.5rem, 6vw, 6.5rem);
+  }
+  .first .cols {
+    padding-top: 8.5rem;
+  }
+  .display {
+    max-width: 14ch;
+  }
+  .lead {
+    margin-top: 1rem;
+    color: #dbe7e5;
+  }
+  .direct {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin-top: 0.75rem;
+  }
+  .direct :global(a) {
+    padding-block: 0.5rem;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .direct :global(:focus-visible) {
+    outline-color: #34d399;
+  }
+  .form {
+    padding: 1.75rem;
+    border-radius: 0.875rem;
+    background: #fff;
+    color: var(--foreground);
+  }
+  @media (max-width: 900px) {
+    .contact > :global(picture) {
+      display: none;
+    }
+    .cols {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .form {
+      padding: 1.25rem;
+    }
+  }
+</style>

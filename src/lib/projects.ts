@@ -15,9 +15,12 @@ const STATUS_LABEL: Record<Project["data"]["status"], string> = {
 const TYPE_LABEL: Record<Project["data"]["type"], string> = {
   client: "Client project",
   demo: "Demo build",
-  product: "FlowNexa product",
+  product: "Flow Nexa product",
   internal: "Internal tool",
 };
+
+/** One word for lists: Client, Demo, Product or Internal. */
+export const typeWord = (p: Project) => p.data.type[0].toUpperCase() + p.data.type.slice(1);
 
 export const statusLabel = (p: Project) => STATUS_LABEL[p.data.status];
 export const typeLabel = (p: Project) => TYPE_LABEL[p.data.type];

@@ -5,7 +5,10 @@ tag: "Desktop POS"
 services: [custom-software, data-insights]
 tech: [Electron, Desktop app]
 type: product
-status: in-development
+# Off the site for now (owner, December 2026). To bring it back: status: in-development, remove `listed`,
+# and delete its redirect in netlify.toml.
+status: draft
+listed: false
 featured: false
 order: 100
 # TODO(owner): add fresh PosNexa screenshots (cover + gallery) in src/assets/projects/posnexa/
@@ -56,7 +59,7 @@ Beyond checkout, the sidebar organises the key business modules: dashboard, POS 
 
 ## Result
 
-PosNexa is a FlowNexa product, past its first version and in active development. It is designed to:
+PosNexa is a Flow Nexa product, past its first version and in active development. It is designed to:
 
 - speed up billing with a cashier-focused checkout;
 - give one view across products, inventory, customers and sales history;

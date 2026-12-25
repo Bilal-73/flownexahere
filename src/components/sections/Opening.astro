@@ -1,0 +1,137 @@
+---
+import { getImage } from "astro:assets";
+import LiveJobs from "./LiveJobs.astro";
+import still from "@/assets/scenes/evening.png";
+import { bookingHref, callCta, whatsappUrl } from "@/config/site";
+const poster = await getImage({ src: still, width: 1920, format: "webp", quality: 82 });
+---
+
+<section class="opening">
+  <video
+    src="/video/opening.mp4"
+    poster={poster.src}
+    width="1920"
+    height="1080"
+    muted
+    loop
+    playsinline
+    autoplay
+    data-film
+    aria-label="Loose papers travel along a green conveyor belt into a lit arch and come out as labelled boxes and books"
+  ></video>
+  <div class="container-page over">
+    <div class="say">
+      <h1><span>Messy work in.</span> <span>Finished work out.</span></h1>
+      <p>AI that answers your customers, handles your paperwork and checks your products.</p>
+      <div class="cta">
+        <a class="btn btn-bright" href={bookingHref()} data-track="hero_call">{callCta}</a>
+        <a class="text-link" href={whatsappUrl()} target="_blank" rel="noopener" data-track="hero_whatsapp">WhatsApp us</a>
+      </div>
+    </div>
+    <div class="live"><LiveJobs /></div>
+  </div>
+</section>
+
+<script>
+  // Stays still for people who ask for less motion. Clicking the picture pauses or plays it.
+  const film = document.querySelector<HTMLVideoElement>("[data-film]");
+  if (film) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      film.autoplay = false;
+      film.pause();
+    }
+    film.addEventListener("click", () => (film.paused ? film.play() : film.pause()));
+  }
+</script>
+
+<style>
+  .opening {
+    position: relative;
+    height: max(42vw, min(56.25vw, 100svh));
+    overflow: hidden;
+    background: #061417;
+    color: #fff;
+    --ring: #34d399;
+  }
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+  .over {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 3vw;
+    padding-top: calc(5.5rem + min(1.4vw, 2svh));
+    pointer-events: none;
+  }
+  .over a,
+  .live {
+    pointer-events: auto;
+  }
+  h1 {
+    font-size: clamp(2.25rem, min(4.3vw, 9svh), 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  h1 span {
+    display: block;
+    white-space: nowrap;
+  }
+  .say p {
+    max-width: 40ch;
+    margin-block: 0.9rem 1.2rem;
+    color: #dbe7e5;
+    font-size: clamp(1rem, 1.15vw, 1.375rem);
+    line-height: 1.5;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.6rem;
+  }
+  .live {
+    width: min(25vw, 28rem);
+    min-width: 20rem;
+  }
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .opening {
+      height: 46rem;
+    }
+  }
+  /* Phones: text, then the film, then the example */
+  @media (max-width: 900px) {
+    .opening {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+    .over {
+      display: contents;
+    }
+    .say {
+      order: 1;
+      padding: 6.25rem var(--gutter) 1.75rem;
+    }
+    video {
+      position: static;
+      order: 2;
+      height: 78vw;
+      object-position: 62% 100%;
+    }
+    .live {
+      order: 3;
+      width: 100%;
+      min-width: 0;
+      padding: 1.5rem var(--gutter) 2.5rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 9.6vw, 3.75rem);
+    }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import { site } from "@/config/site";
+---
+
+<section class="tools" aria-label="Tools we build with">
+  <div class="track">
+    <ul>{site.tools.map((t) => <li>{t}</li>)}</ul>
+    <ul aria-hidden="true">{site.tools.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .tools {
+    overflow: hidden;
+    padding-block: 1.75rem;
+    background: #fff;
+  }
+  .track {
+    display: flex;
+    width: max-content;
+  }
+  ul {
+    display: flex;
+    flex-shrink: 0;
+  }
+  li {
+    padding-inline: 2.25rem;
+    color: #4a5f66;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      animation: move 45s linear infinite;
+    }
+    .tools:hover .track {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes move {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

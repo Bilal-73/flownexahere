@@ -1,0 +1,183 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ScenePicture from "@/components/ScenePicture.astro";
+import Closing from "@/components/sections/Closing.astro";
+import { services, type Service } from "@/config/services";
+import { callCta } from "@/config/site";
+import { breadcrumbLd } from "@/lib/schema";
+import { projectHref, typeWord } from "@/lib/projects";
+
+export function getStaticPaths() {
+  return services.filter((s) => s.page).map((service) => ({ params: { service: service.page!.slug }, props: { service } }));
+}
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const page = service.page!;
+const example = page.example ? await getEntry("projects", page.example) : undefined;
+const others = services.filter((s) => s.page && s.key !== service.key);
+const path = `/services/${page.slug}/`;
+---
+
+<BaseLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  jsonLd={[
+    breadcrumbLd([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services/" },
+      { name: service.name, path },
+    ]),
+  ]}
+>
+  <section class="hero">
+    <div>
+      <h1 class="display">{page.heading}</h1>
+      <p class="lead">{page.intro}</p>
+      <p class="price"><strong>{service.price}</strong>{service.time && `Usually ${service.time}`}</p>
+      <a class="btn btn-primary" href={`/contact/?topic=${service.key}#contact-form`} data-track={`service_${page.slug}`}>{callCta}</a>
+    </div>
+    <ScenePicture src={service.photo} alt={service.photoAlt} sizes="(min-width: 901px) 58vw, 100vw" eager />
+  </section>
+
+  <div class="container-page body">
+    {
+      page.lists.map((l) => (
+        <section class="row">
+          <h2>{l.title}</h2>
+          <ul>
+            {l.items.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    {
+      page.notes.map((n) => (
+        <section class="row">
+          <h2>{n.title}</h2>
+          <p>{n.text}</p>
+        </section>
+      ))
+    }
+    {
+      example && (
+        <section class="row">
+          <h2>Example: {example.data.shortTitle}</h2>
+          <div>
+            <p>{example.data.brief}</p>
+            <p>{typeWord(example)} project</p>
+            <a class="text-link" href={projectHref(example)}>
+              Read the case study
+            </a>
+          </div>
+        </section>
+      )
+    }
+    <nav class="row" aria-label="Other services">
+      <h2>Other services</h2>
+      <p>
+        {others.map((s) => (
+          <a class="text-link" href={s.href}>
+            {s.name}
+          </a>
+        ))}
+      </p>
+    </nav>
+  </div>
+  <Closing topic={service.key} />
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    min-height: min(42vw, calc(100svh - 5.5rem));
+  }
+  .hero > div {
+    align-self: center;
+    padding: 2.5rem 4vw 3rem var(--gutter);
+  }
+  .hero > :global(picture) {
+    position: relative;
+    background: #8fa399;
+  }
+  .hero > :global(picture img) {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 60% 100%;
+  }
+  .hero .lead {
+    margin-block: 1.25rem 1.75rem;
+  }
+  .price {
+    color: var(--muted-foreground);
+  }
+  strong {
+    display: block;
+    color: var(--foreground);
+    font-size: 1.375rem;
+  }
+  .btn {
+    margin-top: 1.25rem;
+  }
+  .body {
+    padding-block: 3rem 1rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 1.25rem 6vw;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .row:first-child {
+    border: 0;
+  }
+  .row h2 {
+    font-size: 1.375rem;
+  }
+  .row li {
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .row li:first-child {
+    padding-top: 0;
+  }
+  .row li:last-child {
+    border: 0;
+  }
+  .row p {
+    max-width: 60ch;
+  }
+  .row p + p {
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+  }
+  .row .text-link + .text-link {
+    margin-left: 2rem;
+  }
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .hero > div {
+      padding: 1.25rem var(--gutter) 2.25rem;
+    }
+    .hero > :global(picture img) {
+      position: static;
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

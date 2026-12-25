@@ -1,9 +1,9 @@
 # FlowNexa website: handoff notes
 
-Source for **https://flownexahere.live**, the site of FlowNexa (AI engineering agency, Bilal Imran + Ijtaba Satti).
+Source for **https://flownexahere.live**, the site of Flow Nexa (AI engineering agency, Bilal Imran).
 Claude reads this file automatically at the start of every session in this folder. Keep it up to date.
 
-Last updated: 2026-11-02, `main` at `be97322`.
+Last updated: 2026-12-25. The redesign is on branch `feature/flow-nexa-brand`, **not live yet**; `main` still has the old design.
 
 ## 1. Set up on a new laptop
 
@@ -35,15 +35,18 @@ Astro (static) + TypeScript + Tailwind v4, hosted on Netlify. Scripts: `npm run 
 
 | What | Where |
 | --- | --- |
-| Contact, socials, pricing, FAQ, team, skills | `src/config/site.ts` |
+| Contact, socials, pricing, FAQ, team, test results | `src/config/site.ts` |
+| Services: photos, copy, service pages | `src/config/services.ts` |
 | Projects / case studies (one `.md` each) | `src/content/projects/` (guide: `docs/ADDING_A_PROJECT.md`) |
 | Project fields (schema) | `src/content.config.ts` |
 | Project helpers (`getListedProjects`, labels) | `src/lib/projects.ts` |
-| `/work` page | `src/pages/work/index.astro` |
-| Case-study page | `src/pages/work/[slug].astro` |
-| Home "Shipped, not slideware" section | `src/components/sections/FeaturedWork.astro` |
-| "Our own products" section | `src/components/sections/ProductsSection.astro` |
-| Team photos | `src/assets/team/` (`bilal-imran.jpg`, `ijtaba-satti.jpeg`) |
+| Page sections (opening with live AI examples, tools row, engineers, services, uses, work, steps, questions, contact; prices only on `/pricing`) | `src/components/sections/` |
+| "Pick your business" examples | `src/config/uses.ts` |
+| Service pages | `src/pages/services/[service].astro` |
+| Room photos and opening still | `src/assets/scenes/` |
+| Opening video | `public/video/opening.mp4` (Blender scene: `design/visuals/evening_scene.py`, settings SUN=1.8 FILL=150 ARCH=330 EV=.5) |
+| Colours, type sizes, buttons | `src/styles/global.css` (brand source: `brand/`) |
+| Team photos | `src/assets/team/` (`bilal-imran.jpg`; only Bilal is shown for now, at the owner's request) |
 | SEO meta tags (title, description, OG, author, published date) | `src/components/Seo.astro` |
 | Video player (YouTube, Vimeo, Loom; click-to-load) | `src/components/VideoEmbed.astro` |
 | Redirects, headers, build | `netlify.toml` |
@@ -51,19 +54,29 @@ Astro (static) + TypeScript + Tailwind v4, hosted on Netlify. Scripts: `npm run 
 
 ### Project frontmatter cheat sheet
 
-- `order`: lower shows first. `featured: true`: eligible for the home page (first six featured, listed projects).
+- `order`: lower shows first. The home page and `/work` show every listed project.
 - `listed: false`: hidden from `/work`, home and products, but the file and its page (if any) stay. Use this instead of deleting.
 - `status: draft`: hidden in production entirely. `caseStudy: false`: card only, no page.
-- `type: product`: shows under "Our own products" instead of the work grid.
+- `shortTitle` / `brief`: name and one plain sentence for the work list.
+- `type: product`: not shown on the site at the moment.
 - `links.video`: YouTube, Vimeo or Loom URL, shown as "Video walkthrough". `links.demo` / `links.repo` add buttons.
 - `date`: becomes `article:published_time` in the page's meta tags.
-- `cover` / `gallery`: images in `src/assets/projects/<slug>/`. Without a cover a branded placeholder is shown.
+- `cover` / `gallery`: images in `src/assets/projects/<slug>/`. Without a cover, no image is shown.
 
 ### Team photos
 
-Cards are 4:5 and cropped from the top. Both photos are pre-cropped to 4:5 with the head centred and the same size. Replace by saving over the same filename (jpg/jpeg/png).
+Cards are 4:5 and cropped from the top. Photos are pre-cropped to 4:5 with the head centred. Replace by saving over the same filename (jpg/jpeg/png).
 
-## 4. What's live now
+## 3b. The redesign (December 2026)
+
+One idea on every page: messy papers go in on a green conveyor belt, finished work comes out. All photos show the same room.
+Colours: white, sage `#E9F0ED`, navy `#050F14`, deep green `#047857`. Font: Figtree. No dark mode.
+The owner asked (December 2026) for the feel of systemsltd.com: dark full-screen opening, picture-led cards, richer and more alive. Movement is welcome when it shows something (AI working, a card opening, a number counting). Avoid gradients, neon, small labels above headings, icons in circles, and text that fades in only for decoration. The owner wants to keep the services hover, the engineer near the top and the test results.
+The owner checks at 1910 × 828: each main section must make sense inside one screen of that size.
+The owner likes the dark opening, live demos inside each project card, and the animated "first call to handover" belt. No prices section on the home page. Keep text short. Never put text over a busy part of a photo (window, wall edge). No visible Pause button on the opening video; clicking the picture pauses it, and it stays still for people who ask for less motion.
+PosNexa, Nizam and CricNexa are off the site for now: their files stay (`status: draft`, `src/pages/_cricnexa.astro`) and `netlify.toml` sends their addresses to the home page.
+
+## 4. What's live now (old design on `main`)
 
 `/work` (in order): **ResearchRAG** (full case study + Loom video), **MediTranscribe** (card), **NeuroSymbolic VQA** (card), **AI Resume Classification & Details Extraction**, **AI PR Reviewer & Auto-Fixer** (n8n + Azure DevOps + Teams, with workflow screenshots).
 
@@ -80,6 +93,7 @@ All branches are pushed to GitHub; nothing exists only on the old laptop.
 | Branch | Status |
 | --- | --- |
 | `main` | Live site. |
+| `feature/flow-nexa-brand` | **The redesign. Not merged, waiting for the owner.** |
 | `feature/projects-refresh` | Merged into `main`. Safe to delete. |
 | `feature/ijtaba-photo`, `feature/team-photo-crop` | Merged into `main`. Safe to delete. |
 | `impeccable-claude-skill`, `claude/wizardly-fermi-37b3kk`, `Fixture/UI` | Old; everything is already in `main`. Safe to delete. |
@@ -107,6 +121,8 @@ Copy these to the new laptop if you need them again:
 
 ## 8. Gotchas
 
+- `brand/` and `design/` (brand kit, drafts, Blender files, Gemini originals) are on the owner's computer only. The GitHub repo is public, so they are not committed. The site does not need them to build.
+- Every pull request gets a temporary Netlify address: `https://deploy-preview-<number>--flownexahere.netlify.app`.
 - Windows: git prints "LF will be replaced by CRLF" warnings. They're harmless.
 - `gh` may not be installed. Without it, open PRs at `https://github.com/Bilal-73/flownexahere/compare/main...<branch>?expand=1`.
 - The browser pane can't sign in to GitHub for you; the owner does that.

@@ -1,0 +1,32 @@
+---
+/** Slim ending for inner pages. The full form is on the home and contact pages. */
+import { bookingHref, callCta } from "@/config/site";
+interface Props {
+  /** Service key, preselected in the contact form. */
+  topic?: string;
+}
+const { topic } = Astro.props;
+const href = topic ? `/contact/?topic=${topic}#contact-form` : bookingHref();
+---
+
+<section class="container-page">
+  <div>
+    <h2 class="display">Tell us what slows you down</h2>
+    <a class="btn btn-primary" href={href} data-track="closing_call">{callCta}</a>
+  </div>
+</section>
+
+<style>
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    border-top: 1px solid var(--border);
+  }
+  h2 {
+    max-width: none;
+  }
+</style>

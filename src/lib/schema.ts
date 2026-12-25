@@ -36,10 +36,10 @@ export function professionalServiceLd() {
       "@type": "OfferCatalog",
       name: "AI and automation packages",
       itemListElement: [
-        ["RAG Chatbot Setup", p["rag-chatbot"].from],
-        ["Workflow Automation (n8n / Python)", p["workflow-automation"].from],
-        ["Data & AI Insights", p["data-insights"].from],
-        ["Custom Software", p["custom-software"].from],
+        ["AI chatbot", p["rag-chatbot"].from],
+        ["Business automation", p["workflow-automation"].from],
+        ["Sales and data dashboard", p["data-insights"].from],
+        ["Custom software", p["custom-software"].from],
       ].map(([name, price]) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name },

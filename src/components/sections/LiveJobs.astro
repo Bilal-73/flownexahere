@@ -1,0 +1,252 @@
+---
+/** Three short jobs that play by themselves, so visitors see what the AI does. Example content only. */
+import { Image } from "astro:assets";
+import boxes from "@/assets/scenes/vision-check.jpg";
+// left, top, width, height in percent of the photo
+const found = [
+  [0, 5, 8.8, 25],
+  [6.7, 11, 16, 26],
+  [21, 17, 16.4, 27],
+  [37, 23.5, 17, 29],
+  [54.8, 31, 17.7, 28],
+  [76.6, 39, 18.8, 34],
+];
+const tabs = ["Customer question", "New invoice", "Box check"];
+---
+
+<div class="jobs" data-jobs role="group" aria-label="Examples of what our AI does">
+  <div class="screen">
+    <div class="job on" data-job>
+      <p class="them s1">Can I return shoes after 20 days?</p>
+      <p class="work s2">Reading your returns policy</p>
+      <p class="us s3">Yes. Unworn shoes can come back within 30 days. Shall I start the return?</p>
+      <p class="done s4">Source: Returns policy, page 2</p>
+    </div>
+    <div class="job" data-job aria-hidden="true">
+      <p class="them s1">invoice-1042.pdf arrived by email</p>
+      <p class="work s2">Reading the invoice</p>
+      <dl class="s3">
+        <div><dt>Supplier</dt><dd>Paper Supply Co.</dd></div>
+        <div><dt>Total</dt><dd>$480.00</dd></div>
+        <div><dt>Due</dt><dd>14 January</dd></div>
+      </dl>
+      <p class="done s4">Saved to your sheet, accounts notified</p>
+    </div>
+    <div class="job" data-job aria-hidden="true">
+      <div class="photo s1">
+        <Image src={boxes} alt="Seven boxes on a conveyor belt, one of them damaged" widths={[480, 960]} sizes="28rem" loading="eager" />
+        {found.map(([l, t, w, h]) => <i class="s2" style={`left:${l}%;top:${t}%;width:${w}%;height:${h}%`} />)}
+        <i class="bad s3" style="left:58%;top:54%;width:21%;height:41%"></i>
+      </div>
+      <p class="work s2">Checking every box</p>
+      <p class="done warn s4">1 damaged box moved aside, 6 are fine</p>
+    </div>
+  </div>
+  <div class="tabs">
+    {
+      tabs.map((t, i) => (
+        <button type="button" class:list={{ on: i === 0 }} aria-pressed={i === 0 ? "true" : "false"} data-tab>
+          {t}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-jobs]");
+  if (box) {
+    const jobs = [...box.querySelectorAll<HTMLElement>("[data-job]")];
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const LENGTH = 7000;
+    let now = 0;
+    let timer = 0;
+    let seen = true;
+    const show = (n: number) => {
+      now = n;
+      jobs.forEach((j, i) => {
+        j.classList.toggle("on", i === n);
+        j.toggleAttribute("aria-hidden", false);
+        if (i !== n) j.setAttribute("aria-hidden", "true");
+      });
+      tabs.forEach((t, i) => {
+        t.classList.toggle("on", i === n);
+        t.setAttribute("aria-pressed", String(i === n));
+      });
+      clearTimeout(timer);
+      if (!calm && seen) timer = window.setTimeout(() => show((now + 1) % jobs.length), LENGTH);
+    };
+    tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+    box.classList.add("ready");
+    show(0);
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      clearTimeout(timer);
+      if (seen && !calm) timer = window.setTimeout(() => show((now + 1) % jobs.length), LENGTH);
+    }).observe(box);
+  }
+</script>
+
+<style>
+  .screen {
+    display: grid;
+    min-height: 17.5rem;
+    border-radius: 0.875rem;
+    background: #fff;
+    color: var(--foreground);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .job {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    visibility: hidden;
+  }
+  .job.on {
+    visibility: visible;
+  }
+  .them,
+  .us {
+    width: fit-content;
+    max-width: 88%;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.75rem;
+  }
+  .them {
+    background: var(--muted);
+  }
+  .us {
+    align-self: flex-end;
+    background: var(--accent);
+    color: #fff;
+  }
+  .work {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
+  }
+  .work::before {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #10b981;
+    content: "";
+  }
+  .done {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  dl {
+    display: grid;
+    gap: 0.4rem;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.25rem;
+    border-bottom: 1px solid var(--muted);
+  }
+  dt {
+    color: var(--muted-foreground);
+  }
+  dd {
+    font-weight: 600;
+  }
+  .photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  i {
+    position: absolute;
+    border: 2px solid #34d399;
+    border-radius: 3px;
+  }
+  i.bad {
+    border-color: #ff6b4a;
+    border-width: 3px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+  }
+  button {
+    position: relative;
+    padding-top: 0.65rem;
+    border-top: 3px solid rgb(255 255 255 / 0.35);
+    color: #c4d3d1;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+  button.on,
+  button:hover {
+    color: #fff;
+  }
+  button.on::before {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #10b981;
+    content: "";
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ready button.on::before {
+      animation: fill 7s linear;
+    }
+    .ready .on :is(.s1, .s2, .s3, .s4) {
+      animation: step 0.45s both;
+    }
+    .ready .on .s1 {
+      animation-delay: 0.2s;
+    }
+    .ready .on .s2 {
+      animation-delay: 1.2s;
+    }
+    .ready .on .s3 {
+      animation-delay: 2.5s;
+    }
+    .ready .on .s4 {
+      animation-delay: 3.7s;
+    }
+    .ready .on .work::before {
+      animation: beat 0.7s 1.2s 4 alternate;
+    }
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes step {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes beat {
+    to {
+      transform: scale(1.7);
+    }
+  }
+</style>

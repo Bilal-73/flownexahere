@@ -22,7 +22,7 @@ This copies `src/content/projects/_template.md`, sets the title and date, marks 
   ```
 
 - Optional: `banner` (wide image for the top of the case study) and `gallery` (extra screenshots, each with `alt`).
-- No image yet? Leave `cover` out; a branded placeholder is shown.
+- No image yet? Leave `cover` out; the page simply shows no image.
 
 ## 3. Fill in the frontmatter (2 minutes)
 
