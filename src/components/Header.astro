@@ -22,7 +22,7 @@ const booking = bookingHref();
 const newTab = booking.startsWith("http") ? { target: "_blank", rel: "noopener" } : {};
 ---
 
-<header class:list={["head", { overlay }]}>
+<header class:list={["head", { overlay }]} data-head>
   <div class="container-page bar">
     <a href="/" class="logo" aria-label={`${site.name} home`}>
       <img src={overlay ? logoLight : logo} alt="" width="200" height="34" />
@@ -41,9 +41,35 @@ const newTab = booking.startsWith("http") ? { target: "_blank", rel: "noopener" 
   </div>
 </header>
 
+<script>
+  // The menu slides away while you read down and comes back as soon as you scroll up.
+  const head = document.querySelector<HTMLElement>("[data-head]");
+  if (head) {
+    const set = (away: boolean, solid: boolean) => {
+      head.classList.toggle("away", away);
+      head.classList.toggle("solid", solid);
+    };
+    let last = scrollY;
+    addEventListener(
+      "scroll",
+      () => {
+        const y = scrollY;
+        if (head.querySelector("details[open]")) last = y;
+        else if (y <= 0) set(false, false);
+        else if (y > last + 6 && y > 140) set(true, false);
+        else if (y < last - 6 && y > 0 && head.classList.contains("away")) set(false, true);
+        if (Math.abs(y - last) > 6) last = y;
+      },
+      { passive: true },
+    );
+    head.addEventListener("focusin", () => head.classList.contains("away") && set(false, true));
+  }
+</script>
+
 <style>
   .head {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 20;
     background: var(--background);
   }
@@ -128,6 +154,24 @@ const newTab = booking.startsWith("http") ? { target: "_blank", rel: "noopener" 
   }
   .overlay .menu nav a {
     border-color: #24393f;
+  }
+  .solid {
+    border-bottom: 1px solid var(--border);
+  }
+  .overlay:is(.away, .solid) {
+    position: fixed;
+    border-color: #1b3037;
+    background: #061417;
+  }
+  .away {
+    transform: translateY(-101%);
+  }
+  .away,
+  .solid {
+    transition: transform 0.3s;
+  }
+  .solid .bar {
+    min-height: 4.25rem;
   }
   @media (max-width: 900px) {
     .wide,

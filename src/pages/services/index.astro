@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ServiceRoom from "@/components/sections/ServiceRoom.astro";
-import Steps from "@/components/sections/Steps.astro";
+import Uses from "@/components/sections/Uses.astro";
 import Closing from "@/components/sections/Closing.astro";
 import { breadcrumbLd, professionalServiceLd } from "@/lib/schema";
 ---
@@ -12,6 +12,6 @@ import { breadcrumbLd, professionalServiceLd } from "@/lib/schema";
   jsonLd={[professionalServiceLd(), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }])]}
 >
   <ServiceRoom headingLevel="h1" />
-  <Steps />
+  <Uses />
   <Closing />
 </BaseLayout>

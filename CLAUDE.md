@@ -42,6 +42,8 @@ Astro (static) + TypeScript + Tailwind v4, hosted on Netlify. Scripts: `npm run 
 | Project helpers (`getListedProjects`, labels) | `src/lib/projects.ts` |
 | Page sections (opening with live AI examples, tools row, engineers, services, uses, work, steps, questions, contact; prices only on `/pricing`) | `src/components/sections/` |
 | "Pick your business" examples | `src/config/uses.ts` |
+| Plain-words story of each project (work cards and top of its page) | `src/config/stories.ts` |
+| Small live demos of the projects | `src/components/ProjectDemo.astro` (plays through `src/scripts/live.ts`) |
 | Service pages | `src/pages/services/[service].astro` |
 | Room photos and opening still | `src/assets/scenes/` |
 | Opening video | `public/video/opening.mp4` (Blender scene: `design/visuals/evening_scene.py`, settings SUN=1.8 FILL=150 ARCH=330 EV=.5) |
