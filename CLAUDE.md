@@ -3,7 +3,7 @@
 Source for **https://flownexahere.live**, the site of Flow Nexa (AI engineering agency, Bilal Imran).
 Claude reads this file automatically at the start of every session in this folder. Keep it up to date.
 
-Last updated: 2026-12-25. The redesign is on branch `feature/flow-nexa-brand`, **not live yet**; `main` still has the old design.
+Last updated: 2026-12-25. The redesign (PR 6) was merged into `main` on this date. The last commit of the old design is `ede3b01`.
 
 ## 1. Set up on a new laptop
 
@@ -78,15 +78,13 @@ The owner checks at 1910 × 828: each main section must make sense inside one sc
 The owner likes the dark opening, live demos inside each project card, and the animated "first call to handover" belt. **No prices and no delivery times ("1 to 2 weeks") anywhere on the site.** `/pricing/` still works but is not linked from the menu or footer (owner's choice). The work section is called "Built by us" (address stays `/work/`); the home page shows the first three projects in `stories.ts`. Keep text short. Never put text over a busy part of a photo (window, wall edge). No visible Pause button on the opening video; clicking the picture pauses it, and it stays still for people who ask for less motion.
 PosNexa, Nizam and CricNexa are off the site for now: their files stay (`status: draft`, `src/pages/_cricnexa.astro`) and `netlify.toml` sends their addresses to the home page.
 
-## 4. What's live now (old design on `main`)
+## 4. What's live now (the redesign)
 
-`/work` (in order): **ResearchRAG** (full case study + Loom video), **MediTranscribe** (card), **NeuroSymbolic VQA** (card), **AI Resume Classification & Details Extraction**, **AI PR Reviewer & Auto-Fixer** (n8n + Azure DevOps + Teams, with workflow screenshots).
+`/work/` in order: **ResearchRAG** (case study + Loom video), **AI PR Reviewer** (n8n + Azure DevOps + Teams), **Resume screener**, **MediTranscribe**, **NeuroSymbolic VQA**. The first three are also on the home page.
 
-Our own products: **PosNexa** (Electron, keyboard-friendly POS), **Nizam by FlowNexa** (was ProNexa; encrypted offline-first Android organiser, page `/work/nizam/`), **CricNexa** (links to `/cricnexa`, waitlist).
+Off the site, files kept: PosNexa, Nizam, CricNexa (their addresses go to the home page).
 
 Hidden with `listed: false`: AIPHA, Ticket Automation, AuditX, LeadScraper, Clinify, Fashion Stylist, and the draft placeholders (rag-chatbot-business, n8n-lead-capture, document-extractor, sales-insights-dashboard).
-
-Also on `main`: author + publication-date meta tags (default author "FlowNexa"); Ijtaba's new photo, centred to match Bilal's.
 
 ## 5. Branches
 
@@ -95,7 +93,7 @@ All branches are pushed to GitHub; nothing exists only on the old laptop.
 | Branch | Status |
 | --- | --- |
 | `main` | Live site. |
-| `feature/flow-nexa-brand` | **The redesign. Not merged, waiting for the owner.** |
+| `feature/flow-nexa-brand` | The redesign. Merged into `main` with PR 6. |
 | `feature/projects-refresh` | Merged into `main`. Safe to delete. |
 | `feature/ijtaba-photo`, `feature/team-photo-crop` | Merged into `main`. Safe to delete. |
 | `impeccable-claude-skill`, `claude/wizardly-fermi-37b3kk`, `Fixture/UI` | Old; everything is already in `main`. Safe to delete. |
