@@ -46,7 +46,7 @@ Astro (static) + TypeScript + Tailwind v4, hosted on Netlify. Scripts: `npm run 
 | Small live demos of the projects | `src/components/ProjectDemo.astro` (plays through `src/scripts/live.ts`) |
 | Service pages | `src/pages/services/[service].astro` |
 | Room photos and opening still | `src/assets/scenes/` |
-| Opening video | `public/video/opening.mp4` (Blender scene: `design/visuals/evening_scene.py`, settings SUN=1.8 FILL=150 ARCH=330 EV=.5) |
+| Opening video | `public/video/opening-1080.mp4` (phones: `opening-720.mp4`), loading screen `src/components/Loader.astro` (Blender scene: `design/visuals/evening_scene.py`, settings SUN=1.8 FILL=150 ARCH=330 EV=.5) |
 | Colours, type sizes, buttons | `src/styles/global.css` (brand source: `brand/`) |
 | Team photos | `src/assets/team/` (`bilal-imran.jpg`, `abdullah-khan.jpg`; names and roles in `site.ts`) |
 | SEO meta tags (title, description, OG, author, published date) | `src/components/Seo.astro` |
@@ -76,6 +76,8 @@ Colours: white, sage `#E9F0ED`, navy `#050F14`, deep green `#047857`. Font: Figt
 The owner asked (December 2026) for the feel of systemsltd.com: dark full-screen opening, picture-led cards, richer and more alive. Movement is welcome when it shows something (AI working, a card opening, a number counting). Avoid gradients, neon, small labels above headings, icons in circles, and text that fades in only for decoration. The owner wants to keep the services hover, the engineer near the top and the test results.
 The owner checks at 1910 × 828: each main section must make sense inside one screen of that size.
 The owner likes the dark opening, live demos inside each project card, and the animated "first call to handover" belt. **No prices and no delivery times ("1 to 2 weeks") anywhere on the site.** `/pricing/` still works but is not linked from the menu or footer (owner's choice). The work section is called "Built by us" (address stays `/work/`); the home page shows the first three projects in `stories.ts`. Keep text short. Never put text over a busy part of a photo (window, wall edge). No visible Pause button on the opening video; clicking the picture pauses it, and it stays still for people who ask for less motion.
+Loading screen (home page only, once per visit): the logo fills with green while the video downloads, opens after 5 seconds at most. To see it again, open a new tab.
+Team title on `/about/` is "Co-founding Partners" (Bilal CEO, Abdullah COO, both AI Engineer). The Services list in the menu has names only, no pictures.
 PosNexa, Nizam and CricNexa are off the site for now: their files stay (`status: draft`, `src/pages/_cricnexa.astro`) and `netlify.toml` sends their addresses to the home page.
 
 ## 4. What's live now (the redesign)

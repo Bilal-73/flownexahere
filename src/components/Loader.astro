@@ -1,0 +1,163 @@
+---
+/**
+ * Loading screen of the home page: the mark fills with green while the opening
+ * video downloads, then flies to its place in the header.
+ *
+ * - Shown once per visit. Opens after 5 seconds at most, or on any click, key or scroll.
+ * - Skipped without JavaScript, for people who ask for less motion or save data,
+ *   and for links to a part of the page (/#...).
+ * - Hands the downloaded video to Opening.astro through `window.openingFilm`.
+ */
+const square = "M28 4H72C85.25 4 96 14.75 96 28V72C96 85.25 85.25 96 72 96H28C14.75 96 4 85.25 4 72V28C4 14.75 14.75 4 28 4Z";
+const letter = "M56 32H51Q47.69 32 45.34 34.34Q43 36.69 43 40V44H58Q66.28 44 72.14 49.86Q78 55.72 78 64V80H66V64Q66 60.69 63.66 58.34Q61.31 56 58 56H43V80H31V56H22V44H31V40Q31 31.72 36.86 25.86Q42.72 20 51 20H56Z";
+---
+
+<div id="loader" aria-hidden="true">
+  <div class="back"></div>
+  <svg class="mark" viewBox="4 4 92 92">
+    <clipPath id="loader-fill"><rect x="0" y="96" width="100" height="100"></rect></clipPath>
+    <path d={square} fill="#12262c"></path>
+    <path d={square} fill="#10b981" clip-path="url(#loader-fill)"></path>
+    <path d={letter} fill="#050f14"></path>
+  </svg>
+  <div class="num">0%</div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const film = matchMedia("(max-width: 900px)").matches ? "/video/opening-720.mp4" : "/video/opening-1080.mp4";
+    window.openingFilm = Promise.resolve(film);
+
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("fn-opened") === "1";
+      sessionStorage.setItem("fn-opened", "1");
+    } catch {
+      /* storage blocked: just show it */
+    }
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (seen || calm || navigator.connection?.saveData || location.hash) return;
+
+    const SHORTEST = 1000;
+    const LONGEST = 5000;
+    const loader = document.getElementById("loader");
+    const mark = loader.querySelector(".mark");
+    const level = loader.querySelector("rect");
+    const num = loader.querySelector(".num");
+    const start = performance.now();
+    let real = 0; // share of the video that has arrived
+    let shown = 0;
+    let playing = false;
+    let opened = false;
+    root.classList.add("loading");
+
+    const paint = (p) => {
+      level.setAttribute("y", String(96 - 92 * p));
+      num.textContent = `${Math.floor(p * 100)}%`;
+    };
+
+    const events = ["pointerdown", "keydown", "wheel", "touchmove"];
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      clearTimeout(limit);
+      events.forEach((e) => removeEventListener(e, open));
+      level.setAttribute("y", "4");
+      const from = mark.getBoundingClientRect();
+      const to = document.querySelector("[data-head] .logo img")?.getBoundingClientRect();
+      if (to?.height) {
+        mark.animate(
+          [{ transform: "none" }, { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) scale(${to.height / from.height})` }],
+          { duration: 800, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" },
+        );
+      }
+      loader.classList.add("open");
+      setTimeout(() => {
+        root.classList.remove("loading");
+        loader.remove();
+      }, 880);
+    };
+    const limit = setTimeout(open, LONGEST);
+    events.forEach((e) => addEventListener(e, open, { passive: true }));
+    // Sent by Opening.astro once the video moves (or the browser refuses to play it)
+    document.addEventListener("film:ready", () => (playing = true), { once: true });
+
+    const step = (now) => {
+      if (opened) return;
+      const goal = Math.min(playing ? 1 : real * 0.97, (now - start) / SHORTEST);
+      shown = Math.max(shown, goal - shown < 0.004 ? goal : shown + (goal - shown) * 0.2);
+      paint(shown);
+      if (shown >= 1) setTimeout(open, 220);
+      else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+
+    window.openingFilm = (async () => {
+      try {
+        const res = await fetch(film);
+        const size = Number(res.headers.get("content-length"));
+        if (!res.ok || !res.body) return film;
+        const parts = [];
+        let got = 0;
+        const reader = res.body.getReader();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          parts.push(value);
+          got += value.length;
+          if (size) real = Math.min(1, got / size);
+        }
+        real = 1;
+        return URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+      } catch {
+        return film; // let the browser load it the normal way
+      }
+    })();
+  })();
+</script>
+
+<style>
+  #loader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+  }
+  :global(html.loading) #loader {
+    display: block;
+  }
+  .back {
+    position: absolute;
+    inset: 0;
+    background: #050f14;
+    transition: opacity 0.6s 0.25s;
+  }
+  .mark {
+    --size: clamp(7.5rem, 13vw, 12rem);
+    position: absolute;
+    left: calc(50% - var(--size) / 2);
+    top: calc(46% - var(--size) / 2);
+    width: var(--size);
+    height: var(--size);
+    transform-origin: 0 0;
+  }
+  .num {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(46% + clamp(3.75rem, 6.5vw, 6rem) + 2rem);
+    color: #fff;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    transition: opacity 0.2s;
+  }
+  .open {
+    pointer-events: none;
+  }
+  .open .back,
+  .open .num {
+    opacity: 0;
+  }
+</style>
