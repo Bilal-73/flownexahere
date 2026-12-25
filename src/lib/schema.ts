@@ -19,7 +19,6 @@ export function organizationLd() {
 }
 
 export function professionalServiceLd() {
-  const p = site.pricing.packages;
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -36,18 +35,13 @@ export function professionalServiceLd() {
       "@type": "OfferCatalog",
       name: "AI and automation packages",
       itemListElement: [
-        ["AI chatbot", p["rag-chatbot"].from],
-        ["Business automation", p["workflow-automation"].from],
-        ["Sales and data dashboard", p["data-insights"].from],
-        ["Custom software", p["custom-software"].from],
-      ].map(([name, price]) => ({
+        "AI chatbot",
+        "Business automation",
+        "Sales and data dashboard",
+        "Custom software",
+      ].map((name) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: price,
-          priceCurrency: site.pricing.currency,
-        },
       })),
     },
   };

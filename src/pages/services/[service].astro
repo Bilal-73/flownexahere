@@ -40,7 +40,6 @@ const path = `/services/${page.slug}/`;
     <div>
       <h1 class="display">{page.heading}</h1>
       <p class="lead">{page.intro}</p>
-      <p class="price"><strong>{service.price}</strong>{service.time && `Usually ${service.time}`}</p>
       <a class="btn btn-primary" href={`/contact/?topic=${service.key}#contact-form`} data-track={`service_${page.slug}`}>{callCta}</a>
     </div>
     <ScenePicture src={service.photo} alt={service.photoAlt} sizes="(min-width: 901px) 58vw, 100vw" eager />
@@ -96,7 +95,6 @@ const path = `/services/${page.slug}/`;
             <a href={s.href}>
               <ScenePicture src={s.photo} alt="" sizes="(min-width: 901px) 24vw, 60vw" />
               <strong>{s.name}</strong>
-              <span>{s.price}</span>
             </a>
           </li>
         ))
@@ -130,14 +128,6 @@ const path = `/services/${page.slug}/`;
   }
   .hero .lead {
     margin-block: 1.25rem 1.75rem;
-  }
-  .price {
-    color: var(--muted-foreground);
-  }
-  strong {
-    display: block;
-    color: var(--foreground);
-    font-size: 1.375rem;
   }
   .btn {
     margin-top: 1.25rem;
@@ -233,19 +223,11 @@ const path = `/services/${page.slug}/`;
   .others a:hover :global(img) {
     transform: scale(1.06);
   }
-  .others :is(strong, span) {
-    position: relative;
-    padding-inline: 1.25rem;
-  }
   .others strong {
-    margin-top: 1rem;
+    display: block;
+    padding: 1rem 1.25rem 1.1rem;
     color: #fff;
     font-size: 1.25rem;
-  }
-  .others span {
-    display: block;
-    padding-bottom: 1.1rem;
-    color: #b6c6c3;
   }
   @media (max-width: 900px) {
     .hero {

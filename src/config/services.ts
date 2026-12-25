@@ -4,9 +4,6 @@ import automation from "@/assets/scenes/automation.jpg";
 import vision from "@/assets/scenes/vision.jpg";
 import dashboards from "@/assets/scenes/dashboards.jpg";
 import software from "@/assets/scenes/software.jpg";
-import { formatPrice, site } from "@/config/site";
-
-const price = site.pricing.packages;
 
 export interface Service {
   /** Also the value used by /contact/?topic=<key>. */
@@ -17,9 +14,7 @@ export interface Service {
   photo: ImageMetadata;
   photoAlt: string;
   summary: string;
-  price: string;
-  time?: string;
-  /** What the starting price includes (shown with the price). */
+  /** What is included (shown on /pricing/). */
   includes?: string[];
   /** Content of /services/<slug>/. */
   page?: {
@@ -35,7 +30,7 @@ export interface Service {
   };
 }
 
-/** Order here is the order on the site. Prices come from src/config/site.ts. */
+/** Order here is the order on the site. The owner does not want prices or delivery times on the site. */
 export const services: Service[] = [
   {
     key: "ai-chatbots",
@@ -45,8 +40,6 @@ export const services: Service[] = [
     photoAlt: "A phone, a brass bell and opened letters on a stone counter at the end of a green conveyor belt",
     summary:
       "Answers customer questions on your website or WhatsApp from your own documents, shows its source, and hands over to a person when it is not sure.",
-    price: `From ${formatPrice(price["rag-chatbot"].from)}`,
-    time: price["rag-chatbot"].timeline,
     includes: [
       "Trained on up to 50 pages of your FAQs, policies and product information",
       "Website widget or WhatsApp",
@@ -59,7 +52,7 @@ export const services: Service[] = [
         "Your customers ask the same questions every day. We build an assistant that answers them on your website or WhatsApp, day and night.",
       seoTitle: "AI chatbots for websites and WhatsApp, Flow Nexa",
       seoDescription:
-        "A chatbot that answers from your own documents, shows its sources and hands hard questions to a person. From $300.",
+        "A chatbot that answers from your own documents, shows its sources and hands hard questions to a person.",
       lists: [
         {
           title: "What you get",
@@ -93,8 +86,6 @@ export const services: Service[] = [
     photoAlt: "Three conveyor belts of letters and parcels join into one belt carrying a neat row of boxes",
     summary:
       "Leads, orders, documents and follow-ups move between the tools you already use, without anyone copying and pasting.",
-    price: `From ${formatPrice(price["workflow-automation"].from)}`,
-    time: price["workflow-automation"].timeline,
     includes: [
       "One workflow, agreed in writing before we build",
       "Built in n8n or Python, whichever fits",
@@ -107,7 +98,7 @@ export const services: Service[] = [
         "If someone copies details from one app to another, that job can probably run by itself. We connect your tools with n8n or Python, and add AI where text needs sorting, summarising or reading.",
       seoTitle: "Business automation with n8n and AI, Flow Nexa",
       seoDescription:
-        "Move leads, orders and documents between your tools without copying and pasting. From $200 per workflow.",
+        "Move leads, orders and documents between your tools without copying and pasting.",
       lists: [
         {
           title: "What you get",
@@ -140,7 +131,6 @@ export const services: Service[] = [
     photoAlt: "A camera looks down at boxes on a conveyor belt, and a damaged box has been moved to a side belt",
     summary:
       "Counts, checks and reads things in photos and video. We start with a small test on your own images.",
-    price: "Price after a small test",
     page: {
       slug: "computer-vision",
       heading: "Software that can see what your team checks by eye",
@@ -180,8 +170,6 @@ export const services: Service[] = [
     photoAlt: "Eight stacks of paper on a wooden table, each taller than the last",
     summary:
       "Your sales or operations data in one clear view, with a short forecast where the data supports it.",
-    price: `From ${formatPrice(price["data-insights"].from)}`,
-    time: price["data-insights"].timeline,
     includes: [
       "Clean-up of one data source",
       "The 5 to 8 numbers that matter to you",
@@ -196,6 +184,5 @@ export const services: Service[] = [
     photoAlt: "A small machine being built on a workbench, with tools laid out beside it",
     summary:
       "Desktop, web and internal tools built around how you work, including apps that keep running offline.",
-    price: `From ${formatPrice(price["custom-software"].from)}`,
   },
 ];

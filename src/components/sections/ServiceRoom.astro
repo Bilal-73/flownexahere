@@ -30,10 +30,6 @@ const linkText = (page: unknown) => (page ? "Read more" : "Ask about this");
               </h3>
               <div class="more" data-detail>
                 <p>{s.summary}</p>
-                <p class="price">
-                  <strong>{s.price}</strong>
-                  {s.time && `Usually ${s.time}`}
-                </p>
                 <a class="btn btn-bright" href={s.href} aria-label={`${linkText(s.page)}: ${s.name}`}>
                   {linkText(s.page)}
                 </a>
@@ -51,10 +47,6 @@ const linkText = (page: unknown) => (page ? "Read more" : "Ask about this");
           <ScenePicture src={s.photo} alt={s.photoAlt} sizes="82vw" />
           <h3>{s.name}</h3>
           <p>{s.summary}</p>
-          <p>
-            <strong>{s.price}</strong>
-            {s.time && `Usually ${s.time}`}
-          </p>
           <a class="text-link" href={s.href} aria-label={`${linkText(s.page)}: ${s.name}`}>
             {linkText(s.page)}
           </a>
@@ -143,7 +135,7 @@ const linkText = (page: unknown) => (page ? "Read more" : "Ask about this");
   }
   .more {
     display: none;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto;
     align-items: center;
     gap: 1rem 2.5vw;
   }
@@ -154,27 +146,6 @@ const linkText = (page: unknown) => (page ? "Read more" : "Ask about this");
     max-width: 48ch;
     color: #c4d3d1;
     line-height: 1.5;
-  }
-  .price {
-    color: #c4d3d1;
-    font-size: 0.9375rem;
-    white-space: nowrap;
-  }
-  strong {
-    display: block;
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-  .strip strong {
-    color: #fff;
-  }
-  @media (max-width: 1200px) {
-    .more {
-      grid-template-columns: 1fr auto;
-    }
-    .more > p:first-child {
-      grid-column: 1 / -1;
-    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .panel.on .more {
@@ -217,9 +188,6 @@ const linkText = (page: unknown) => (page ? "Read more" : "Ask about this");
     .cards p {
       margin-top: 0.65rem;
       color: var(--muted-foreground);
-    }
-    .cards strong {
-      color: var(--foreground);
     }
   }
 </style>

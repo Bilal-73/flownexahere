@@ -66,7 +66,7 @@ const articleLd = {
     articleLd,
     breadcrumbLd([
       { name: "Home", path: "/" },
-      { name: "Work", path: "/work/" },
+      { name: "Built by us", path: "/work/" },
       { name: d.title, path: `/work/${project.id}/` },
     ]),
   ]}
@@ -82,10 +82,10 @@ const articleLd = {
     <header class="top">
       <div class="container-page">
         <div>
-          <a class="back" href="/work/">All work</a>
+          <a class="back" href="/work/">Built by us</a>
           <h1 class="display">{d.title}</h1>
           <p class="lead">{d.brief ?? d.summary}</p>
-          {d.type === "demo" && <p class="kind">A demo project we designed and built ourselves.</p>}
+          {d.type === "demo" && <p class="kind">A working demo we designed and built ourselves.</p>}
           {
             (d.links.video || d.links.demo || d.links.repo) && (
               <p class="go">

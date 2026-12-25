@@ -10,22 +10,24 @@ import { site } from "@/config/site";
 import { stories } from "@/config/stories";
 interface Props {
   headingLevel?: "h1" | "h2";
+  /** Home page: the first three projects and a link to the rest. */
+  short?: boolean;
 }
-const { headingLevel: Heading = "h2" } = Astro.props;
+const { headingLevel: Heading = "h2", short = false } = Astro.props;
 const Sub = Heading === "h1" ? "h2" : "h3";
 const projects = await getListedProjects();
 const allDemos = projects.every((p) => p.data.type === "demo");
 
-const cards = stories
+const cards = (short ? stories.slice(0, 3) : stories)
   .map((s) => ({ ...s, project: projects.find((p) => p.id === s.id) }))
   .filter((s) => s.project);
 ---
 
 <section class="work" id="work">
   <div class="container-page section">
-    <Heading class="display">See what we have built</Heading>
+    <Heading class="display">Built by us</Heading>
     <p class="lead">
-      {allDemos && "Demo projects we designed and built ourselves. "}The small screens show how each one works, with example content.
+      {allDemos && "Working demos we designed and built ourselves. "}The small screens show how each one works, with example content.
     </p>
     <ol data-stack>
       {
@@ -63,6 +65,13 @@ const cards = stories
         ))
       }
     </ol>
+    {
+      short && (
+        <a class="btn btn-primary all" href="/work/">
+          See everything we have built
+        </a>
+      )
+    }
   </div>
 </section>
 
@@ -88,8 +97,12 @@ const cards = stories
     max-width: 60ch;
     margin-top: 1rem;
   }
+  .all {
+    margin-top: 2rem;
+  }
   ol {
     display: grid;
+    grid-auto-rows: 1fr; /* same height, so a covered card never shows below the next one */
     gap: 1.5rem;
     margin-top: 3rem;
   }
@@ -97,7 +110,8 @@ const cards = stories
     display: grid;
     grid-template-columns: 5fr 6fr;
     gap: 2.5rem 4vw;
-    padding: clamp(1.5rem, 3vw, 3.5rem);
+    align-items: start;
+    padding: clamp(1.5rem, 2.2vw, 2.5rem);
     border-radius: 1rem;
     background: #fff;
     --soft: #40545c;
@@ -121,9 +135,6 @@ const cards = stories
   .dark {
     --soft: #b6c6c3;
     --line: #29424a;
-  }
-  .tell {
-    align-self: center;
   }
   .name {
     color: var(--soft);
@@ -187,11 +198,13 @@ const cards = stories
     .story {
       position: sticky;
       top: calc(1.5rem + var(--i) * 0.75rem);
-      min-height: min(82svh, 46rem);
       box-shadow: 0 -10px 30px rgb(5 15 20 / 0.12);
     }
   }
   @media (max-width: 1100px) {
+    ol {
+      grid-auto-rows: auto;
+    }
     .story {
       grid-template-columns: 1fr;
     }

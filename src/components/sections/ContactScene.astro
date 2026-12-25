@@ -15,11 +15,16 @@ const { headingLevel: Heading = "h2" } = Astro.props;
   <div class="container-page cols">
     <div>
       <Heading class="display">Tell us what slows you down</Heading>
-      <p class="lead">A few lines are enough. We reply {site.contact.replyTime}.</p>
+      <p class="lead">A few lines are enough.</p>
       <p class="direct">
-        <a href={whatsappUrl()} target="_blank" rel="noopener" data-track="contact_whatsapp">WhatsApp</a>
+        <a href={whatsappUrl()} target="_blank" rel="noopener" data-track="contact_whatsapp">WhatsApp {site.contact.whatsappDisplay}</a>
         <ObfuscatedEmail track="contact_email" />
       </p>
+      <ul class="facts">
+        <li>Reply within 24 hours</li>
+        <li>Free 15-minute call</li>
+        <li>Fixed quote in writing</li>
+      </ul>
     </div>
     <div class="form" id="contact-form"><ContactForm /></div>
   </div>
@@ -38,7 +43,7 @@ const { headingLevel: Heading = "h2" } = Astro.props;
     height: 100%;
     max-width: none;
     object-fit: cover;
-    object-position: 20% 100%;
+    object-position: 20% 0; /* keeps the papers low, clear of the text */
   }
   .cols {
     position: relative;
@@ -71,6 +76,17 @@ const { headingLevel: Heading = "h2" } = Astro.props;
   }
   .direct :global(:focus-visible) {
     outline-color: #34d399;
+  }
+  .facts {
+    width: fit-content;
+    min-width: min(100%, 22rem);
+    margin-top: 1.25rem;
+    font-size: clamp(1.125rem, 1.3vw, 1.5rem);
+    font-weight: 600;
+  }
+  .facts li {
+    padding-block: 0.7rem;
+    border-top: 1px solid #24393f;
   }
   .form {
     padding: 1.75rem;

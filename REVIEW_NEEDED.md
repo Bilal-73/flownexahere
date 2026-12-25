@@ -21,7 +21,6 @@ Links with a `TODO` value are **hidden in production** and shown with a yellow T
 
 ## 1b. Open questions from the December 2026 redesign
 
-- Are the starting prices right ($300, $200, $250, $600)?
 - May the AI PR Reviewer screenshots stay public? The workflow picture is on the home and work pages, and the screenshots are on its case study page.
 - Is the rule "We do not take on projects that identify people by their face" yours?
 - Which email should show? Now `flownexahere@gmail.com`.
@@ -32,13 +31,10 @@ Links with a `TODO` value are **hidden in production** and shown with a yellow T
 
 | Item | Where | Current text / value |
 | --- | --- | --- |
-| **Pricing** (placeholder numbers) | `pricing.packages` | RAG Chatbot from $300 (1–2 weeks) · Workflow Automation from $200 per workflow (3–10 days) · Data & AI Insights from $250 (1–2 weeks) · Custom Software from $600 (from 3 weeks). Currency USD. |
 | Package scope | `src/config/services.ts` | e.g. "Trained on up to 50 pages", "The 5 to 8 numbers that matter to you". Adjust to what you actually include. |
-| Founding-client banner | `foundingOffer` | Enabled: "Taking 3 projects this month at founding-client pricing." Turn off (`enabled: false`) when it's no longer true. |
 | Deposit policy | `faq` | "50% deposit, 50% at handover; platform orders follow the platform's protection." |
 | Data policy | `faq` | "Keep data in your accounts where possible, never train public models on it, delete working copies after handover, happy to sign an NDA." |
 | Code ownership | `faq` | "You own the code, workflow exports and admin access on final payment." |
-| Process timelines | `process` | "usually for 1 to 2 weeks". |
 | Reply time | `contact.replyTime` | "within 24 hours" (carried over from the old site). |
 | Privacy retention | `src/pages/privacy.astro` | Enquiries deleted after 12 months if no project; waitlist emails deleted at launch or on request. |
 

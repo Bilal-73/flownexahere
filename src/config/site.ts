@@ -11,17 +11,6 @@
  *   (see .env.example and README.md). Only the variable names live here.
  */
 
-export type ServiceKey = "rag-chatbot" | "workflow-automation" | "data-insights" | "custom-software";
-
-export interface PackagePrice {
-  /** Starting price, in `pricing.currency`. Edit freely. */
-  from: number;
-  /** Short note under the price, e.g. "one-off". */
-  note: string;
-  /** Typical delivery time shown on the card. */
-  timeline: string;
-}
-
 export interface SocialLink {
   label: string;
   href: string;
@@ -79,30 +68,11 @@ export const site = {
     ga4IdEnv: "PUBLIC_GA_ID",
   },
 
-  /** Founding-client offer banner on the home page. Set `enabled: false` to hide it. */
-  foundingOffer: {
-    enabled: true,
-    text: "Founding-client pricing for our first 3 projects.",
-    detail: "You pay the starting price; in return we ask for honest feedback we can quote.",
-  },
-
-  /** "Starting from" pricing. TODO(owner): confirm every number before launch. */
-  pricing: {
-    currency: "USD",
-    currencySymbol: "$",
-    packages: {
-      "rag-chatbot": { from: 300, note: "fixed scope", timeline: "1 to 2 weeks" },
-      "workflow-automation": { from: 200, note: "per workflow", timeline: "3 to 10 days" },
-      "data-insights": { from: 250, note: "fixed scope", timeline: "1 to 2 weeks" },
-      "custom-software": { from: 600, note: "quoted after a call", timeline: "" },
-    } satisfies Record<ServiceKey, PackagePrice>,
-  },
-
   /** Process steps shown on the home and pricing pages. */
   process: [
     { title: "Free call", body: "15 minutes about the work that slows you down." },
     { title: "Written quote", body: "The plan, the timeline and one fixed price." },
-    { title: "We build", body: "You see progress as we go, usually for 1 to 2 weeks." },
+    { title: "We build", body: "You see progress as we go." },
     { title: "Handover", body: "You test it, we fix what you find, and everything is yours." },
   ],
 
@@ -110,7 +80,7 @@ export const site = {
   faq: [
     {
       q: "How much does a project cost?",
-      a: "Automations start at $200, dashboards at $250, chatbots at $300 and custom software at $600. After a short call you get a fixed quote in writing.",
+      a: "It depends on the work. After a short call you get a fixed quote in writing, before anything starts.",
     },
     {
       q: "Who owns the code?",
@@ -126,7 +96,7 @@ export const site = {
     },
     {
       q: "How long does it take?",
-      a: "Chatbots and automations usually take 1 to 2 weeks. Larger projects get a timeline in the quote.",
+      a: "It depends on the size of the work. The timeline is written in your quote.",
     },
     {
       q: "What if the AI gives a wrong answer?",
@@ -182,6 +152,3 @@ export const bookingHref = (): string =>
 
 /** The one primary call-to-action label used site-wide. */
 export const callCta = "Request a free call";
-
-export const formatPrice = (amount: number) =>
-  `${site.pricing.currencySymbol}${amount.toLocaleString("en-US")}`;

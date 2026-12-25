@@ -35,12 +35,12 @@ Astro (static) + TypeScript + Tailwind v4, hosted on Netlify. Scripts: `npm run 
 
 | What | Where |
 | --- | --- |
-| Contact, socials, pricing, FAQ, team, test results | `src/config/site.ts` |
+| Contact, socials, FAQ, team, test results | `src/config/site.ts` |
 | Services: photos, copy, service pages | `src/config/services.ts` |
 | Projects / case studies (one `.md` each) | `src/content/projects/` (guide: `docs/ADDING_A_PROJECT.md`) |
 | Project fields (schema) | `src/content.config.ts` |
 | Project helpers (`getListedProjects`, labels) | `src/lib/projects.ts` |
-| Page sections (opening with live AI examples, tools row, engineers, services, uses, work, steps, questions, contact; prices only on `/pricing`) | `src/components/sections/` |
+| Page sections (home order: opening, What we build, Pick your business, Built by us, first call to handover, team, tools strip, Questions, contact) | `src/components/sections/` |
 | "Pick your business" examples | `src/config/uses.ts` |
 | Plain-words story of each project (work cards and top of its page) | `src/config/stories.ts` |
 | Small live demos of the projects | `src/components/ProjectDemo.astro` (plays through `src/scripts/live.ts`) |
@@ -75,7 +75,7 @@ One idea on every page: messy papers go in on a green conveyor belt, finished wo
 Colours: white, sage `#E9F0ED`, navy `#050F14`, deep green `#047857`. Font: Figtree. No dark mode.
 The owner asked (December 2026) for the feel of systemsltd.com: dark full-screen opening, picture-led cards, richer and more alive. Movement is welcome when it shows something (AI working, a card opening, a number counting). Avoid gradients, neon, small labels above headings, icons in circles, and text that fades in only for decoration. The owner wants to keep the services hover, the engineer near the top and the test results.
 The owner checks at 1910 × 828: each main section must make sense inside one screen of that size.
-The owner likes the dark opening, live demos inside each project card, and the animated "first call to handover" belt. No prices section on the home page. Keep text short. Never put text over a busy part of a photo (window, wall edge). No visible Pause button on the opening video; clicking the picture pauses it, and it stays still for people who ask for less motion.
+The owner likes the dark opening, live demos inside each project card, and the animated "first call to handover" belt. **No prices and no delivery times ("1 to 2 weeks") anywhere on the site.** The work section is called "Built by us" (address stays `/work/`); the home page shows the first three projects in `stories.ts`. Keep text short. Never put text over a busy part of a photo (window, wall edge). No visible Pause button on the opening video; clicking the picture pauses it, and it stays still for people who ask for less motion.
 PosNexa, Nizam and CricNexa are off the site for now: their files stay (`status: draft`, `src/pages/_cricnexa.astro`) and `netlify.toml` sends their addresses to the home page.
 
 ## 4. What's live now (old design on `main`)

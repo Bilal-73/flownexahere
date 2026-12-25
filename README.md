@@ -21,7 +21,7 @@ npm run preview    # serve dist/ locally
 
 ```
 src/
-  config/site.ts          ← contact details, socials, pricing, toggles, FAQ, team, test results
+  config/site.ts          ← contact details, socials, toggles, FAQ, team, test results
   config/services.ts      ← the five services: photos, copy, service pages
   content/projects/*.md   ← one file per project / case study (see docs/ADDING_A_PROJECT.md)
   content/blog/           ← blog-ready collection (no public route yet)
@@ -40,7 +40,6 @@ netlify.toml              ← build settings, redirects, headers
 | To change… | Edit |
 | --- | --- |
 | Email, WhatsApp, booking link, socials | `src/config/site.ts` → `contact`, `social` |
-| Prices and timelines | `src/config/site.ts` → `pricing.packages` |
 | Founding-client banner on/off | `src/config/site.ts` → `foundingOffer.enabled` |
 | FAQ, process steps, team, test results | `src/config/site.ts` |
 | Services and service pages | `src/config/services.ts` |

@@ -1,7 +1,8 @@
 ---
 /** A small screen that plays how one project works. Example content only, so it is hidden from screen readers. */
-import { Image } from "astro:assets";
-import { getEntry } from "astro:content";
+import { getImage, Image } from "astro:assets";
+import close from "@/assets/projects/pr-review-automation/close.png";
+import closePhone from "@/assets/projects/pr-review-automation/close-phone.png";
 import boxes from "@/assets/scenes/vision-check.jpg";
 interface Props {
   /** File name in src/content/projects */
@@ -10,7 +11,7 @@ interface Props {
   onLight?: boolean;
 }
 const { id, onLight = false } = Astro.props;
-const cover = (await getEntry("projects", id))?.data.cover;
+const phonePicture = await getImage({ src: closePhone, format: "webp", quality: 88 });
 ---
 
 <div class:list={["demo", { "on-light": onLight }]} data-demo aria-hidden="true">
@@ -30,10 +31,13 @@ const cover = (await getEntry("projects", id))?.data.cover;
       <p class="r no a5">The papers do not answer this.</p>
     </div>
   )}
-  {id === "pr-review-automation" && cover && (
+  {id === "pr-review-automation" && (
     <div class="flow">
       <div class="shot">
-        <Image src={cover} alt="" widths={[640, 960, cover.width]} sizes="(min-width: 901px) 55vw, 90vw" />
+        <picture>
+          <source media="(max-width: 560px)" srcset={phonePicture.src} width={closePhone.width} height={closePhone.height} />
+          <Image src={close} alt="" widths={[640, 960, close.width]} sizes="(min-width: 1101px) 48vw, 90vw" quality={88} />
+        </picture>
       </div>
       <ul>
         <li class="a1">Code change opened</li>
@@ -142,7 +146,7 @@ const cover = (await getEntry("projects", id))?.data.cover;
     display: grid;
     align-content: center;
     gap: 0.85rem;
-    min-height: clamp(24rem, 27vw, 32rem);
+    min-height: clamp(20rem, 23vw, 27rem);
     padding: clamp(1.1rem, 2vw, 2.25rem);
     border-radius: 0.75rem;
     background: #fff;
@@ -213,9 +217,6 @@ const cover = (await getEntry("projects", id))?.data.cover;
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1488 / 625; /* leaves out the editor buttons at the bottom */
-    object-fit: cover;
-    object-position: top;
   }
   .flow ul {
     display: grid;
@@ -422,12 +423,10 @@ const cover = (await getEntry("projects", id))?.data.cover;
   }
   @keyframes pull {
     from {
-      transform: scale(1.7);
-      transform-origin: 0 20%;
+      transform: scale(1.12);
     }
     to {
       transform: scale(1);
-      transform-origin: 0 20%;
     }
   }
   @media (max-width: 560px) {
