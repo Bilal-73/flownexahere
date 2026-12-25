@@ -8,14 +8,12 @@ const poster = await getImage({ src: still, width: 1920, format: "webp", quality
 
 <section class="opening">
   <video
-    src="/video/opening.mp4"
     poster={poster.src}
     width="1920"
     height="1080"
     muted
     loop
     playsinline
-    autoplay
     data-film
     aria-label="Loose papers travel along a green conveyor belt into a lit arch and come out as labelled boxes and books"
   ></video>
@@ -33,13 +31,17 @@ const poster = await getImage({ src: still, width: 1920, format: "webp", quality
 </section>
 
 <script>
+  // The video comes from Loader.astro, which picks the size and may have downloaded it already.
   // Stays still for people who ask for less motion. Clicking the picture pauses or plays it.
   const film = document.querySelector<HTMLVideoElement>("[data-film]");
-  if (film) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      film.autoplay = false;
-      film.pause();
-    }
+  const source = (window as Window & { openingFilm?: Promise<string> }).openingFilm;
+  if (film && source) {
+    const ready = () => document.dispatchEvent(new Event("film:ready"));
+    source.then((src) => {
+      film.src = src;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      film.play().then(ready, ready);
+    });
     film.addEventListener("click", () => (film.paused ? film.play() : film.pause()));
   }
 </script>

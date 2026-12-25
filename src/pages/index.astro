@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Loader from "@/components/Loader.astro";
 import Opening from "@/components/sections/Opening.astro";
 import Tools from "@/components/sections/Tools.astro";
 import Uses from "@/components/sections/Uses.astro";
@@ -19,6 +20,7 @@ import { organizationLd, professionalServiceLd } from "@/lib/schema";
   jsonLd={[organizationLd(), professionalServiceLd()]}
   photoTop
 >
+  <Loader slot="first" />
   <Opening />
   <ServiceRoom />
   <Uses />
